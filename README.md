@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 30款全3D拖拉撕開最終版</title>
+<title>可愛石頭開盲盒 - 30款獨立音效全3D最終版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
@@ -585,7 +585,7 @@
   <!-- 收藏庫與圖鑑（30款） -->
   <div class="collection">
     <div class="collection-header">
-      <h3>🎒 石頭收藏庫（共 30 款，可隨時變賣換現金）</h3>
+      <h3>🎒 石頭收藏庫（共 30 款，每款獨立音效，可隨時變賣）</h3>
       <span style="font-size: 0.85rem; color: #666;">
         總估值：$<span id="totalValue">0</span> ｜ 圖鑑：<span id="unlockedCount">0</span>/30
       </span>
@@ -609,7 +609,7 @@
 
       <div id="preOpenView">
         <div class="scene-3d" id="scene3d">
-          <div class="drag-hint-pill">拖動轉動觀察 · 快速甩動製造聲音</div>
+          <div class="drag-hint-pill">拖動轉動觀察 · 快速甩動聽獨立石聲</div>
           <div class="box-shadow-floor"></div>
           <div class="cube-wrapper" id="cubeWrapper">
             <div class="cube-face face-back">STONE BOX</div>
@@ -664,55 +664,53 @@
   const BOX_COST = 300;
   const INITIAL_MONEY = 3000;
 
-  const SOUND_PROFILES = {
-    porous_light:   { baseFreq: 420,  decay: 0.08, hits: 2, gap: 80,  type: 'triangle', noiseVol: 0.14, filterFreq: 2600 },
-    smooth_medium:  { baseFreq: 290,  decay: 0.12, hits: 1, gap: 110, type: 'sine',     noiseVol: 0.04, filterFreq: 900  },
-    dense_heavy:    { baseFreq: 115,  decay: 0.16, hits: 1, gap: 140, type: 'sine',     noiseVol: 0.02, filterFreq: 380  },
-    crystal_bright: { baseFreq: 1480, decay: 0.18, hits: 3, gap: 65,  type: 'sine',     noiseVol: 0.03, filterFreq: 4200 },
-    prismatic_rare: { baseFreq: 980,  decay: 0.28, hits: 3, gap: 75,  type: 'triangle', noiseVol: 0.08, filterFreq: 3500 }
-  };
-
-  // 共 30 款石頭：一般7、稀有8、史詩7、傳說5、隱藏款3
+  // 30 款石頭：
+  // 一般 (7款, $100~$160, 價差10)
+  // 稀有 (8款, $170~$240, 價差10)
+  // 史詩 (7款, $250~$370, 價差20)
+  // 傳說 (5款, $500~$700, 價差50)
+  // 隱藏款 (3款, $1500~$2500, 價差500)
+  // 每款皆配置獨立音效參數（音高、波形、泛音比、敲擊次數、間隔、濾波與雜訊）
   const MODELS = [
-    // === 一般 (7款, $100) ===
-    { id: 0,  name: "浮石團子",   emoji: "🫧", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.35, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
-    { id: 1,  name: "砂岩小餅",   emoji: "🥠", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.25, desc: "表面帶著細緻顆粒感的溫暖砂岩。" },
-    { id: 2,  name: "石灰岩塊",   emoji: "🤍", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.2,  desc: "淡白素雅的沉積岩，常見卻耐看。" },
-    { id: 3,  name: "泥岩丸子",   emoji: "🟤", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.15, desc: "觸感粉粉的小泥岩，圓滾滾的很好捏。" },
-    { id: 4,  name: "頁岩薄片",   emoji: "📄", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.3,  desc: "有著層狀紋理的薄石片，搖起來輕盈。" },
-    { id: 5,  name: "礁石珊瑚",   emoji: "🪸", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.28, desc: "帶著海風氣息的多孔珊瑚礁石。" },
-    { id: 6,  name: "白雲石粒",   emoji: "☁️", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.22, desc: "像小雲朵一樣輕軟白淨的礦石。" },
+    // === 一般 (7款, $100 ~ $160, 價差 10) ===
+    { id: 0,  name: "浮石團子",   emoji: "🫧", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, massFactor: 1.35, sound: { freq: 360,  ratio: 1.25, type: "triangle", hits: 2, gap: 68,  decay: 0.07, filter: 2200, noise: 0.12 }, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
+    { id: 1,  name: "砂岩小餅",   emoji: "🥠", rarity: "一般",   rClass: "r-common", price: 110,  rare: false, massFactor: 1.25, sound: { freq: 395,  ratio: 1.42, type: "sawtooth", hits: 3, gap: 55,  decay: 0.06, filter: 2900, noise: 0.16 }, desc: "表面帶著細緻顆粒感的溫暖砂岩。" },
+    { id: 2,  name: "石灰岩塊",   emoji: "🤍", rarity: "一般",   rClass: "r-common", price: 120,  rare: false, massFactor: 1.20, sound: { freq: 435,  ratio: 1.18, type: "sine",     hits: 2, gap: 82,  decay: 0.09, filter: 1850, noise: 0.09 }, desc: "淡白素雅的沉積岩，常見卻耐看。" },
+    { id: 3,  name: "泥岩丸子",   emoji: "🟤", rarity: "一般",   rClass: "r-common", price: 130,  rare: false, massFactor: 1.15, sound: { freq: 315,  ratio: 1.33, type: "triangle", hits: 1, gap: 90,  decay: 0.11, filter: 1450, noise: 0.14 }, desc: "觸感粉粉的小泥岩，圓滾滾的很好捏。" },
+    { id: 4,  name: "頁岩薄片",   emoji: "📄", rarity: "一般",   rClass: "r-common", price: 140,  rare: false, massFactor: 1.30, sound: { freq: 520,  ratio: 1.67, type: "square",   hits: 3, gap: 48,  decay: 0.05, filter: 3400, noise: 0.11 }, desc: "有著層狀紋理的薄石片，搖起來輕盈。" },
+    { id: 5,  name: "礁石珊瑚",   emoji: "🪸", rarity: "一般",   rClass: "r-common", price: 150,  rare: false, massFactor: 1.28, sound: { freq: 475,  ratio: 1.54, type: "triangle", hits: 4, gap: 60,  decay: 0.07, filter: 2650, noise: 0.18 }, desc: "帶著海風氣息的多孔珊瑚礁石。" },
+    { id: 6,  name: "白雲石粒",   emoji: "☁️", rarity: "一般",   rClass: "r-common", price: 160,  rare: false, massFactor: 1.22, sound: { freq: 590,  ratio: 1.36, type: "sine",     hits: 2, gap: 74,  decay: 0.08, filter: 2450, noise: 0.07 }, desc: "像小雲朵一樣輕軟白淨的礦石。" },
 
-    // === 稀有 (8款, $200) ===
-    { id: 7,  name: "河卵石圓圓", emoji: "🪨", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.0,  desc: "被溪水打磨得滑溜溜的卵石，手感極佳。" },
-    { id: 8,  name: "海玻璃豆",   emoji: "🩵", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.05, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
-    { id: 9,  name: "青玉鵝卵",   emoji: "🟢", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.98, desc: "透著柔和綠意的溪谷青玉石。" },
-    { id: 10, name: "粉晶水滴",   emoji: "🩷", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.02, desc: "圓潤討喜的淺粉色石英石。" },
-    { id: 11, name: "琥珀蜜豆",   emoji: "🟠", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.08, desc: "透出蜂蜜光澤的小顆天然琥珀。" },
-    { id: 12, name: "虎眼貓石",   emoji: "🟡", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.96, desc: "在光線下會閃動金黃貓眼紋的石頭。" },
-    { id: 13, name: "月長霧石",   emoji: "🌙", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.04, desc: "表面泛著朦朧月光的溫潤圓石。" },
-    { id: 14, name: "青金藍丸",   emoji: "🔵", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.95, desc: "深藍底色點綴細碎金砂的優雅寶石。" },
+    // === 稀有 (8款, $170 ~ $240, 價差 10) ===
+    { id: 7,  name: "河卵石圓圓", emoji: "🪨", rarity: "稀有",   rClass: "r-rare",   price: 170,  rare: false, massFactor: 1.00, sound: { freq: 260,  ratio: 1.48, type: "sine",     hits: 1, gap: 110, decay: 0.13, filter: 920,  noise: 0.04 }, desc: "被溪水打磨得滑溜溜的卵石，手感極佳。" },
+    { id: 8,  name: "海玻璃豆",   emoji: "🩵", rarity: "稀有",   rClass: "r-rare",   price: 180,  rare: false, massFactor: 1.05, sound: { freq: 760,  ratio: 1.82, type: "sine",     hits: 2, gap: 85,  decay: 0.14, filter: 3200, noise: 0.03 }, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
+    { id: 9,  name: "青玉鵝卵",   emoji: "🟢", rarity: "稀有",   rClass: "r-rare",   price: 190,  rare: false, massFactor: 0.98, sound: { freq: 330,  ratio: 1.62, type: "triangle", hits: 2, gap: 96,  decay: 0.12, filter: 1380, noise: 0.05 }, desc: "透著柔和綠意的溪谷青玉石。" },
+    { id: 10, name: "粉晶水滴",   emoji: "🩷", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, massFactor: 1.02, sound: { freq: 640,  ratio: 1.50, type: "sine",     hits: 3, gap: 72,  decay: 0.11, filter: 2700, noise: 0.04 }, desc: "圓潤討喜的淺粉色石英石。" },
+    { id: 11, name: "琥珀蜜豆",   emoji: "🟠", rarity: "稀有",   rClass: "r-rare",   price: 210,  rare: false, massFactor: 1.08, sound: { freq: 540,  ratio: 1.38, type: "triangle", hits: 2, gap: 105, decay: 0.15, filter: 1950, noise: 0.06 }, desc: "透出蜂蜜光澤的小顆天然琥珀。" },
+    { id: 12, name: "虎眼貓石",   emoji: "🟡", rarity: "稀有",   rClass: "r-rare",   price: 220,  rare: false, massFactor: 0.96, sound: { freq: 410,  ratio: 1.75, type: "sawtooth", hits: 2, gap: 88,  decay: 0.10, filter: 1750, noise: 0.05 }, desc: "在光線下會閃動金黃貓眼紋的石頭。" },
+    { id: 13, name: "月長霧石",   emoji: "🌙", rarity: "稀有",   rClass: "r-rare",   price: 230,  rare: false, massFactor: 1.04, sound: { freq: 830,  ratio: 1.44, type: "sine",     hits: 1, gap: 125, decay: 0.19, filter: 3500, noise: 0.02 }, desc: "表面泛著朦朧月光的溫潤圓石。" },
+    { id: 14, name: "青金藍丸",   emoji: "🔵", rarity: "稀有",   rClass: "r-rare",   price: 240,  rare: false, massFactor: 0.95, sound: { freq: 375,  ratio: 1.90, type: "triangle", hits: 3, gap: 78,  decay: 0.11, filter: 1620, noise: 0.05 }, desc: "深藍底色點綴細碎金砂的優雅寶石。" },
 
-    // === 史詩 (7款, $250) ===
-    { id: 15, name: "黑曜石塊",   emoji: "🖤", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.55, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
-    { id: 16, name: "花崗岩磚",   emoji: "🧱", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.50, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
-    { id: 17, name: "玄武岩柱",   emoji: "⬛", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.52, desc: "深沉堅硬的六角柱狀玄武岩。" },
-    { id: 18, name: "赤鐵重塊",   emoji: "🔩", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.45, desc: "含鐵量高、拿在手上格外墜手的鐵礦石。" },
-    { id: 19, name: "大理石方",   emoji: "🏛️", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.58, desc: "帶有典雅灰白雲紋的厚重雕塑石。" },
-    { id: 20, name: "孔雀石塊",   emoji: "🦚", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.54, desc: "層層綠紋交織的密實孔雀石。" },
-    { id: 21, name: "黃鐵礦方",   emoji: "🪙", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.48, desc: "像天然金屬積木一樣閃亮的愚人金礦。" },
+    // === 史詩 (7款, $250 ~ $370, 價差 20) ===
+    { id: 15, name: "黑曜石塊",   emoji: "🖤", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, massFactor: 0.55, sound: { freq: 112,  ratio: 1.45, type: "sine",     hits: 1, gap: 140, decay: 0.18, filter: 360,  noise: 0.03 }, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
+    { id: 16, name: "花崗岩磚",   emoji: "🧱", rarity: "史詩",   rClass: "r-epic",   price: 270,  rare: false, massFactor: 0.50, sound: { freq: 138,  ratio: 1.58, type: "triangle", hits: 2, gap: 150, decay: 0.16, filter: 480,  noise: 0.05 }, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
+    { id: 17, name: "玄武岩柱",   emoji: "⬛", rarity: "史詩",   rClass: "r-epic",   price: 290,  rare: false, massFactor: 0.52, sound: { freq: 162,  ratio: 1.32, type: "sine",     hits: 1, gap: 130, decay: 0.21, filter: 540,  noise: 0.02 }, desc: "深沉堅硬的六角柱狀玄武岩。" },
+    { id: 18, name: "赤鐵重塊",   emoji: "🔩", rarity: "史詩",   rClass: "r-epic",   price: 310,  rare: false, massFactor: 0.45, sound: { freq: 195,  ratio: 2.15, type: "square",   hits: 2, gap: 115, decay: 0.14, filter: 980,  noise: 0.02 }, desc: "含鐵量高、拿在手上格外墜手的鐵礦石。" },
+    { id: 19, name: "大理石方",   emoji: "🏛️", rarity: "史詩",   rClass: "r-epic",   price: 330,  rare: false, massFactor: 0.58, sound: { freq: 225,  ratio: 1.66, type: "sine",     hits: 2, gap: 120, decay: 0.17, filter: 840,  noise: 0.03 }, desc: "帶有典雅灰白雲紋的厚重雕塑石。" },
+    { id: 20, name: "孔雀石塊",   emoji: "🦚", rarity: "史詩",   rClass: "r-epic",   price: 350,  rare: false, massFactor: 0.54, sound: { freq: 252,  ratio: 1.88, type: "triangle", hits: 3, gap: 98,  decay: 0.15, filter: 1150, noise: 0.04 }, desc: "層層綠紋交織的密實孔雀石。" },
+    { id: 21, name: "黃鐵礦方",   emoji: "🪙", rarity: "史詩",   rClass: "r-epic",   price: 370,  rare: false, massFactor: 0.48, sound: { freq: 285,  ratio: 2.42, type: "sawtooth", hits: 2, gap: 92,  decay: 0.16, filter: 1680, noise: 0.02 }, desc: "像天然金屬積木一樣閃亮的愚人金礦。" },
 
-    // === 傳說 (5款, $500) ===
-    { id: 22, name: "紫晶簇寶",   emoji: "🔮", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.15, desc: "晶面分明的紫水晶簇，晃動時清脆共鳴。" },
-    { id: 23, name: "祖母綠柱",   emoji: "💚", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.12, desc: "翠綠清澈的高貴六方晶柱。" },
-    { id: 24, name: "紅寶石心",   emoji: "❤️", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.10, desc: "如火焰般濃郁飽滿的紅寶石原晶。" },
-    { id: 25, name: "藍寶石星",   emoji: "💙", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.14, desc: "折射出夜空星輝的皇家藍晶體。" },
-    { id: 26, name: "金髮晶球",   emoji: "✨", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.18, desc: "晶體內包覆著細密金絲的稀有水晶球。" },
+    // === 傳說 (5款, $500 ~ $700, 價差 50) ===
+    { id: 22, name: "紫晶簇寶",   emoji: "🔮", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, massFactor: 1.15, sound: { freq: 1180, ratio: 1.61, type: "sine",     hits: 3, gap: 72,  decay: 0.22, filter: 4200, noise: 0.02 }, desc: "晶面分明的紫水晶簇，晃動時清脆共鳴。" },
+    { id: 23, name: "祖母綠柱",   emoji: "💚", rarity: "傳說",   rClass: "r-legend", price: 550,  rare: false, massFactor: 1.12, sound: { freq: 1320, ratio: 1.50, type: "triangle", hits: 3, gap: 84,  decay: 0.25, filter: 4600, noise: 0.02 }, desc: "翠綠清澈的高貴六方晶柱。" },
+    { id: 24, name: "紅寶石心",   emoji: "❤️", rarity: "傳說",   rClass: "r-legend", price: 600,  rare: false, massFactor: 1.10, sound: { freq: 1490, ratio: 1.75, type: "sine",     hits: 4, gap: 64,  decay: 0.20, filter: 5000, noise: 0.03 }, desc: "如火焰般濃郁飽滿的紅寶石原晶。" },
+    { id: 25, name: "藍寶石星",   emoji: "💙", rarity: "傳說",   rClass: "r-legend", price: 650,  rare: false, massFactor: 1.14, sound: { freq: 1680, ratio: 1.33, type: "sine",     hits: 2, gap: 96,  decay: 0.30, filter: 5400, noise: 0.01 }, desc: "折射出夜空星輝的皇家藍晶體。" },
+    { id: 26, name: "金髮晶球",   emoji: "✨", rarity: "傳說",   rClass: "r-legend", price: 700,  rare: false, massFactor: 1.18, sound: { freq: 1860, ratio: 2.00, type: "triangle", hits: 4, gap: 58,  decay: 0.19, filter: 5800, noise: 0.04 }, desc: "晶體內包覆著細密金絲的稀有水晶球。" },
 
-    // === 隱藏款 (3款, $2000) ===
-    { id: 27, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.25, desc: "6 中盒才有機會遇見的彩虹蛋白石，價值 $2000！" },
-    { id: 28, name: "銀河隕石核", emoji: "🌌", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.28, desc: "來自深空、隱約閃爍星塵流光的夢幻隕石！" },
-    { id: 29, name: "七彩聖鑽王", emoji: "👑", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.30, desc: "擁有完美折射與彩虹火彩的傳奇隱藏石皇！" }
+    // === 隱藏款 (3款, $1500 ~ $2500, 價差 500) ===
+    { id: 27, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 1500, rare: true,  massFactor: 1.25, sound: { freq: 920,  ratio: 1.50, type: "triangle", hits: 4, gap: 76,  decay: 0.32, filter: 4500, noise: 0.06, chord: [1.25, 1.5] }, desc: "6 中盒才有機會遇見的彩虹蛋白石，價值 $1500！" },
+    { id: 28, name: "銀河隕石核", emoji: "🌌", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  massFactor: 1.28, sound: { freq: 680,  ratio: 1.41, type: "sine",     hits: 3, gap: 92,  decay: 0.38, filter: 3800, noise: 0.09, chord: [0.75, 1.66] }, desc: "來自深空、隱約閃爍星塵流光的夢幻隕石，價值 $2000！" },
+    { id: 29, name: "七彩聖鑽王", emoji: "👑", rarity: "隱藏款", rClass: "r-hidden", price: 2500, rare: true,  massFactor: 1.30, sound: { freq: 1240, ratio: 1.61, type: "triangle", hits: 5, gap: 62,  decay: 0.35, filter: 6000, noise: 0.05, chord: [1.25, 1.5, 2.0] }, desc: "擁有完美折射與彩虹火彩的傳奇隱藏石皇，價值 $2500！" }
   ];
 
   const REGULAR_IDS = MODELS.filter(m => !m.rare).map(m => m.id);
@@ -778,7 +776,7 @@
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'bandpass';
     filter.frequency.value = filterFreq;
-    filter.Q.value = 1.2;
+    filter.Q.value = 1.4;
 
     const gain = audioCtx.createGain();
     gain.gain.value = vol;
@@ -789,19 +787,27 @@
     noise.start();
   }
 
-  function playMaterialShakeSound(materialKey, intensity = 1) {
-    const profile = SOUND_PROFILES[materialKey] || SOUND_PROFILES.smooth_medium;
-    const clampedVol = Math.min(0.24, 0.1 * intensity);
-    for (let i = 0; i < profile.hits; i++) {
-      const delay = i * profile.gap;
+  // 每一款石頭皆有獨立且不重複的合成音效
+  function playModelUniqueSound(model, intensity = 1) {
+    const s = model.sound;
+    const clampedVol = Math.min(0.22, 0.095 * intensity);
+    for (let i = 0; i < s.hits; i++) {
+      const delay = i * s.gap;
+      const stepScale = 1 + i * 0.045;
       setTimeout(() => {
-        const jitter = 0.93 + Math.random() * 0.14;
-        playTone(profile.baseFreq * jitter, profile.type, profile.decay, clampedVol);
-        if (materialKey === 'prismatic_rare') {
-          playTone(profile.baseFreq * 1.5 * jitter, 'sine', profile.decay * 1.2, clampedVol * 0.6);
+        const f1 = s.freq * stepScale;
+        const f2 = f1 * s.ratio;
+        playTone(f1, s.type, s.decay, clampedVol);
+        playTone(f2, 'sine', s.decay * 0.85, clampedVol * 0.55);
+
+        if (s.chord) {
+          s.chord.forEach((mult, idx) => {
+            playTone(f1 * mult, 'triangle', s.decay * 1.15, clampedVol * (0.45 / (idx + 1)));
+          });
         }
-        if (profile.noiseVol > 0) {
-          playNoiseBurst(profile.decay * 0.7, profile.filterFreq, profile.noiseVol * Math.min(1.5, intensity));
+
+        if (s.noise > 0) {
+          playNoiseBurst(s.decay * 0.65, s.filter, s.noise * Math.min(1.4, intensity));
         }
       }, delay);
     }
@@ -867,9 +873,9 @@
       const dirY = Math.sign(dy);
       const reversed = (dirX !== 0 && dirX !== lastDirX) || (dirY !== 0 && dirY !== lastDirY);
 
-      if (speed > 0.65 && (reversed || now - lastSoundTime > 150)) {
+      if (speed > 0.65 && (reversed || now - lastSoundTime > 160)) {
         const intensity = Math.min(2.0, speed * 0.9);
-        playMaterialShakeSound(model.material, intensity);
+        playModelUniqueSound(model, intensity);
         lastSoundTime = now;
 
         rattleOffsetX = Math.max(-18, Math.min(18, dx * 0.65 * model.massFactor));
@@ -1240,8 +1246,7 @@
     document.getElementById('resDesc').textContent = model.desc;
 
     if (model.rare) {
-      playTone(783.99, 'triangle', 0.4, 0.2);
-      setTimeout(() => playTone(1046.5, 'triangle', 0.6, 0.2), 180);
+      playModelUniqueSound(model, 1.5);
     }
 
     renderCase();
