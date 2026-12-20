@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 自動變現＆警衛怒氣抓包版</title>
+<title>可愛石頭開盲盒 - 老闆偷搖全3D最終版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
@@ -41,8 +41,8 @@
     text-shadow: 1px 1px 0px #fff;
   }
 
-  /* 主頁警衛列 */
-  .guard-banner {
+  /* 主頁老闆列 */
+  .boss-banner {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -57,17 +57,17 @@
     transition: border-color 0.25s, background 0.25s;
   }
 
-  .guard-banner.warning {
+  .boss-banner.warning {
     border-color: #e9c46a;
     background: #fffdf4;
   }
 
-  .guard-banner.facing {
+  .boss-banner.facing {
     border-color: #e63946;
     background: #fff2f2;
   }
 
-  .guard-avatar {
+  .boss-avatar {
     width: 54px;
     height: 54px;
     border-radius: 14px;
@@ -81,31 +81,31 @@
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
   }
 
-  .guard-banner.warning .guard-avatar {
+  .boss-banner.warning .boss-avatar {
     background: #c98a1e;
     transform: rotateY(90deg) scale(1.05);
   }
 
-  .guard-banner.facing .guard-avatar {
+  .boss-banner.facing .boss-avatar {
     background: #d62828;
     transform: rotateY(180deg) scale(1.1);
   }
 
-  .guard-info {
+  .boss-info {
     flex: 1;
     min-width: 0;
   }
 
-  .guard-status-title {
+  .boss-status-title {
     font-weight: bold;
     font-size: 1rem;
     color: #2b9348;
   }
 
-  .guard-banner.warning .guard-status-title { color: #b67600; }
-  .guard-banner.facing .guard-status-title { color: #d62828; }
+  .boss-banner.warning .boss-status-title { color: #b67600; }
+  .boss-banner.facing .boss-status-title { color: #d62828; }
 
-  .guard-meter {
+  .boss-meter {
     margin-top: 6px;
     height: 8px;
     background: #e6ecea;
@@ -113,15 +113,15 @@
     overflow: hidden;
   }
 
-  .guard-meter-fill {
+  .boss-meter-fill {
     height: 100%;
     width: 0%;
     background: #2b9348;
     transition: width 0.12s linear, background 0.25s;
   }
 
-  .guard-banner.warning .guard-meter-fill { background: #e9c46a; }
-  .guard-banner.facing .guard-meter-fill { background: #e63946; }
+  .boss-banner.warning .boss-meter-fill { background: #e9c46a; }
+  .boss-banner.facing .boss-meter-fill { background: #e63946; }
 
   .stats-bar {
     display: flex;
@@ -164,7 +164,6 @@
   .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #3f4b52; }
   .btn:disabled { background: #ccc; box-shadow: 0 4px 0 #aaa; cursor: not-allowed; }
   .btn-secondary { background: #52796f; box-shadow: 0 4px 0 #354f52; }
-  .btn-danger { background: #d62828; box-shadow: 0 4px 0 #9b1c1c; }
 
   /* 中盒 3D 展示櫃 */
   .display-case {
@@ -377,7 +376,7 @@
     overflow: hidden;
   }
 
-  .modal-guard-tag {
+  .modal-boss-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -389,8 +388,8 @@
     color: #2b9348;
     margin-bottom: 6px;
   }
-  .modal-guard-tag.warning { background: #fff3cd; color: #9c6500; }
-  .modal-guard-tag.facing { background: #ffe3e3; color: #c92a2a; }
+  .modal-boss-tag.warning { background: #fff3cd; color: #9c6500; }
+  .modal-boss-tag.facing { background: #ffe3e3; color: #c92a2a; }
 
   .close-modal {
     position: absolute;
@@ -724,13 +723,13 @@
 
   <h1>🪨 可愛石頭開盲盒</h1>
 
-  <!-- 主頁警衛巡邏列 -->
-  <div class="guard-banner" id="guardBanner">
-    <div class="guard-avatar" id="guardAvatar">🧥</div>
-    <div class="guard-info">
-      <div class="guard-status-title" id="guardTitle">警衛背對中 — 可以偷搖盒子！</div>
-      <div class="guard-meter">
-        <div class="guard-meter-fill" id="guardMeterFill"></div>
+  <!-- 主頁老闆巡邏列 -->
+  <div class="boss-banner" id="bossBanner">
+    <div class="boss-avatar" id="bossAvatar">🤵</div>
+    <div class="boss-info">
+      <div class="boss-status-title" id="bossTitle">老闆背對中 — 可以安心偷搖盒子！</div>
+      <div class="boss-meter">
+        <div class="boss-meter-fill" id="bossMeterFill"></div>
       </div>
     </div>
   </div>
@@ -770,17 +769,17 @@
     <div class="modal-card">
       <div class="angry-overlay" id="angryOverlay">
         <div class="angry-face">😡💢</div>
-        <div class="angry-title">被警衛抓包偷搖了！</div>
+        <div class="angry-title">被老闆抓包偷搖了！</div>
         <div class="angry-sub">強制扣款 $300 買下這盒，馬上開箱！</div>
       </div>
 
       <button class="close-modal" id="closeModalBtn" onclick="closeModal()">&times;</button>
-      <div class="modal-guard-tag" id="modalGuardTag">🟢 警衛背對中 · 可偷搖</div>
+      <div class="modal-boss-tag" id="modalBossTag">🟢 老闆背對中 · 可偷搖</div>
       <h2 id="modalTitle" style="margin: 0 0 4px 0; color: #354f52;">石頭盒 #1</h2>
 
       <div id="preOpenView">
         <div class="scene-3d" id="scene3d">
-          <div class="drag-hint-pill">警衛背對時拖動甩動 · 面對時搖晃會被抓包強制買下！</div>
+          <div class="drag-hint-pill">老闆背對時拖動甩動 · 面對時搖晃會被抓包強制買下！</div>
           <div class="box-shadow-floor"></div>
           <div class="cube-wrapper" id="cubeWrapper">
             <div class="cube-face face-back">STONE BOX</div>
@@ -901,10 +900,10 @@
   let hasPaidForCurrentBox = false;
   let waitingDecision = false;
 
-  // 警衛狀態：'back' | 'warning' | 'facing'
-  let guardState = 'back';
-  let guardTimer = 0;
-  let guardDuration = 22000;
+  // 老闆狀態：'back' | 'warning' | 'facing'
+  let bossState = 'back';
+  let bossTimer = 0;
+  let bossDuration = 5500;
   let caughtTriggered = false;
 
   // 3D 拖動與甩動狀態
@@ -1008,59 +1007,59 @@
     toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
-  // 警衛循環：背對延長5倍 (19~31s)，面對延長2倍 (4.4~7.0s)
-  function setGuardState(nextState) {
-    guardState = nextState;
-    guardTimer = 0;
+  // 老闆循環：背對時間為原本的 1/4（約 4.75~7.75 秒），面對時間維持約 4.4~7.0 秒
+  function setBossState(nextState) {
+    bossState = nextState;
+    bossTimer = 0;
 
-    const banner = document.getElementById('guardBanner');
-    const avatar = document.getElementById('guardAvatar');
-    const title = document.getElementById('guardTitle');
-    const modalTag = document.getElementById('modalGuardTag');
+    const banner = document.getElementById('bossBanner');
+    const avatar = document.getElementById('bossAvatar');
+    const title = document.getElementById('bossTitle');
+    const modalTag = document.getElementById('modalBossTag');
 
     banner.classList.remove('warning', 'facing');
     modalTag.classList.remove('warning', 'facing');
 
     if (nextState === 'back') {
-      guardDuration = (3800 + Math.random() * 2400) * 5;
-      avatar.textContent = '🧥';
-      title.textContent = '警衛背對中 — 可以安心偷搖盒子！';
-      modalTag.textContent = '🟢 警衛背對中 · 可偷搖';
+      bossDuration = (3800 + Math.random() * 2400) * 5 * 0.25;
+      avatar.textContent = '🤵';
+      title.textContent = '老闆背對中 — 可以安心偷搖盒子！';
+      modalTag.textContent = '🟢 老闆背對中 · 可偷搖';
     } else if (nextState === 'warning') {
-      guardDuration = 1400;
+      bossDuration = 1200;
       banner.classList.add('warning');
       modalTag.classList.add('warning');
       avatar.textContent = '👀';
-      title.textContent = '警衛準備轉頭了！快停手！';
-      modalTag.textContent = '🟡 警衛轉頭中 · 準備停手';
+      title.textContent = '老闆準備轉頭了！快停手！';
+      modalTag.textContent = '🟡 老闆轉頭中 · 準備停手';
     } else {
-      guardDuration = (2200 + Math.random() * 1300) * 2;
+      bossDuration = (2200 + Math.random() * 1300) * 2;
       banner.classList.add('facing');
       modalTag.classList.add('facing');
-      avatar.textContent = '🚨';
-      title.textContent = '警衛面對你！搖晃會先怒氣抓包再強制買下！';
-      modalTag.textContent = '🔴 警衛面對你 · 禁止搖晃';
+      avatar.textContent = '😡';
+      title.textContent = '老闆面對你！搖晃會先怒氣抓包再強制買下！';
+      modalTag.textContent = '🔴 老闆面對你 · 禁止搖晃';
     }
   }
 
-  function startGuardLoop() {
-    setGuardState('back');
+  function startBossLoop() {
+    setBossState('back');
     let lastTick = performance.now();
     setInterval(() => {
       const now = performance.now();
       const dt = now - lastTick;
       lastTick = now;
 
-      guardTimer += dt;
-      const ratio = Math.min(1, guardTimer / guardDuration);
-      document.getElementById('guardMeterFill').style.width = `${Math.round(ratio * 100)}%`;
+      bossTimer += dt;
+      const ratio = Math.min(1, bossTimer / bossDuration);
+      document.getElementById('bossMeterFill').style.width = `${Math.round(ratio * 100)}%`;
 
-      if (guardTimer >= guardDuration) {
-        if (guardState === 'back') setGuardState('warning');
-        else if (guardState === 'warning') setGuardState('facing');
-        else setGuardState('back');
+      if (bossTimer >= bossDuration) {
+        if (bossState === 'back') setBossState('warning');
+        else if (bossState === 'warning') setBossState('facing');
+        else setBossState('back');
       }
-    }, 100);
+    }, 80);
   }
 
   function forceBuyWhenCaught() {
@@ -1071,7 +1070,7 @@
     playAlarmSound();
 
     if (money < BOX_COST && !hasPaidForCurrentBox) {
-      showToast('被警衛抓包！但你資金不足 $300，無法強制買下！', true);
+      showToast('被老闆抓包！但你資金不足 $300，無法強制買下！', true);
       waitingDecision = false;
       closeModal();
       checkBankrupt();
@@ -1084,7 +1083,6 @@
       updateMoneyUI();
     }
 
-    // 先展示生氣表情，再強制開盲盒
     const angryOverlay = document.getElementById('angryOverlay');
     document.getElementById('closeModalBtn').style.display = 'none';
     angryOverlay.classList.add('active');
@@ -1144,7 +1142,7 @@
       const reversed = (dirX !== 0 && dirX !== lastDirX) || (dirY !== 0 && dirY !== lastDirY);
 
       if (speed > 0.65 && (reversed || now - lastSoundTime > 160)) {
-        if (guardState === 'facing') {
+        if (bossState === 'facing') {
           forceBuyWhenCaught();
           return;
         }
@@ -1327,7 +1325,6 @@
     currentCase = selectedIds.map(modelId => ({ modelId, opened: false }));
   }
 
-  // 先展示未抽盲盒內容物與價值，再生成新的中盒
   function openCasePreviewModal() {
     const listEl = document.getElementById('previewList');
     listEl.innerHTML = '';
@@ -1523,7 +1520,6 @@
     everUnlocked.add(model.id);
     pullCounts[model.id] = (pullCounts[model.id] || 0) + 1;
 
-    // 抽到自動賣出並入帳
     money += model.price;
     totalSoldValue += model.price;
     updateMoneyUI();
@@ -1564,7 +1560,7 @@
   updateMoneyUI();
   renderCase();
   renderCollection();
-  startGuardLoop();
+  startBossLoop();
 </script>
 </body>
 </html>
