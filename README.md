@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 全 3D 拖拉撕開版</title>
+<title>可愛石頭開盲盒 - 30款全3D拖拉撕開最終版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
@@ -78,39 +78,12 @@
     transition: all 0.1s;
   }
 
-  .btn:hover:not(:disabled) {
-    filter: brightness(1.06);
-  }
-
-  .btn:active:not(:disabled) {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #3f4b52;
-  }
-
-  .btn:disabled {
-    background: #ccc;
-    box-shadow: 0 4px 0 #aaa;
-    cursor: not-allowed;
-  }
-
-  .btn-secondary {
-    background: #52796f;
-    box-shadow: 0 4px 0 #354f52;
-  }
-
-  .btn-sell {
-    background: #e9c46a;
-    color: #3f3218;
-    box-shadow: 0 4px 0 #c9a24b;
-  }
-
-  .btn-small {
-    padding: 4px 8px;
-    font-size: 0.72rem;
-    border-radius: 12px;
-    box-shadow: 0 2px 0 #c9a24b;
-    margin-top: 5px;
-  }
+  .btn:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #3f4b52; }
+  .btn:disabled { background: #ccc; box-shadow: 0 4px 0 #aaa; cursor: not-allowed; }
+  .btn-secondary { background: #52796f; box-shadow: 0 4px 0 #354f52; }
+  .btn-sell { background: #e9c46a; color: #3f3218; box-shadow: 0 4px 0 #c9a24b; }
+  .btn-small { padding: 4px 8px; font-size: 0.7rem; border-radius: 12px; box-shadow: 0 2px 0 #c9a24b; margin-top: 5px; }
 
   /* 中盒 3D 展示櫃 */
   .display-case {
@@ -127,7 +100,6 @@
     margin-bottom: 25px;
   }
 
-  /* 3D 迷你盲盒槽位 */
   .mini-scene {
     height: 155px;
     perspective: 700px;
@@ -138,9 +110,7 @@
     position: relative;
   }
 
-  .mini-scene.opened {
-    cursor: default;
-  }
+  .mini-scene.opened { cursor: default; }
 
   .mini-cube {
     width: 82px;
@@ -175,44 +145,11 @@
     color: #fff;
   }
 
-  .mini-back {
-    width: 82px;
-    height: 98px;
-    background: #677572;
-    transform: rotateY(180deg) translateZ(41px);
-    border-radius: 4px;
-  }
-
-  .mini-left {
-    width: 82px;
-    height: 98px;
-    background: #778683;
-    transform: rotateY(-90deg) translateZ(41px);
-    border-radius: 4px;
-  }
-
-  .mini-right {
-    width: 82px;
-    height: 98px;
-    background: #7e8d8a;
-    transform: rotateY(90deg) translateZ(41px);
-    border-radius: 4px;
-  }
-
-  .mini-top {
-    width: 82px;
-    height: 82px;
-    background: linear-gradient(145deg, #d3dad8, #b2beba);
-    transform: rotateX(90deg) translateZ(41px);
-  }
-
-  .mini-bottom {
-    width: 82px;
-    height: 82px;
-    background: #4e5b58;
-    top: 16px;
-    transform: rotateX(-90deg) translateZ(41px);
-  }
+  .mini-back { width: 82px; height: 98px; background: #677572; transform: rotateY(180deg) translateZ(41px); border-radius: 4px; }
+  .mini-left { width: 82px; height: 98px; background: #778683; transform: rotateY(-90deg) translateZ(41px); border-radius: 4px; }
+  .mini-right { width: 82px; height: 98px; background: #7e8d8a; transform: rotateY(90deg) translateZ(41px); border-radius: 4px; }
+  .mini-top { width: 82px; height: 82px; background: linear-gradient(145deg, #d3dad8, #b2beba); transform: rotateX(90deg) translateZ(41px); }
+  .mini-bottom { width: 82px; height: 82px; background: #4e5b58; top: 16px; transform: rotateX(-90deg) translateZ(41px); }
 
   .mini-price {
     position: absolute;
@@ -225,22 +162,9 @@
     font-weight: bold;
   }
 
-  .mini-q {
-    font-size: 1.7rem;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
+  .mini-q { font-size: 1.7rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .mini-tag { margin-top: 5px; background: rgba(255,255,255,0.9); color: #354f52; font-size: 0.66rem; padding: 1px 6px; border-radius: 8px; font-weight: bold; }
 
-  .mini-tag {
-    margin-top: 5px;
-    background: rgba(255,255,255,0.9);
-    color: #354f52;
-    font-size: 0.66rem;
-    padding: 1px 6px;
-    border-radius: 8px;
-    font-weight: bold;
-  }
-
-  /* 已開盒 3D 底座卡 */
   .mini-opened-card {
     width: 100%;
     height: 128px;
@@ -260,12 +184,11 @@
     border: 2.5px solid gold;
   }
 
-  /* 稀有度標籤顏色 */
   .rarity-pill {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 10px;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: bold;
     color: #fff;
     margin-bottom: 3px;
@@ -280,8 +203,8 @@
   .collection {
     background: #fff;
     padding: 18px 20px;
-    border-radius: 15px;
-    max-width: 680px;
+    border-radius: 16px;
+    max-width: 900px;
     width: 100%;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
   }
@@ -295,22 +218,43 @@
     gap: 8px;
   }
 
-  .collection h3 {
-    margin: 0;
-    font-size: 1.05rem;
+  .collection h3 { margin: 0; font-size: 1.05rem; }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .filter-btn {
+    border: 1px solid #d5dcd9;
+    background: #f6f8f7;
+    color: #354f52;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .filter-btn.active {
+    background: #354f52;
+    color: #fff;
+    border-color: #354f52;
   }
 
   .collection-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
   }
 
   .col-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 10px 4px;
+    padding: 10px 6px;
     border-radius: 12px;
     background: #f5f5f5;
     font-size: 0.72rem;
@@ -319,12 +263,12 @@
     transition: all 0.2s;
   }
 
-  .col-item.locked { opacity: 0.55; }
+  .col-item.locked { opacity: 0.52; }
   .col-item.owned { background: #f7faf9; border-color: #c7d6d2; }
   .col-item.rare-slot.owned { background: linear-gradient(135deg, #fff9db, #ffdeeb); border-color: gold; }
   .col-item .emoji { font-size: 1.8rem; margin: 4px 0; }
   .col-item .val-text { color: var(--money-color); font-weight: bold; font-size: 0.72rem; }
-  .col-item .qty-badge { background: var(--text-dark); color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 0.68rem; margin-top: 2px; }
+  .col-item .qty-badge { background: var(--text-dark); color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 0.66rem; margin-top: 2px; }
 
   /* 彈窗 Modal */
   .modal-overlay {
@@ -338,7 +282,6 @@
     z-index: 100;
     padding: 20px;
   }
-
   .modal-overlay.active { display: flex; }
 
   .modal-card {
@@ -365,7 +308,6 @@
     z-index: 20;
   }
 
-  /* 3D 開箱舞台 */
   .scene-3d {
     width: 290px;
     height: 245px;
@@ -485,11 +427,8 @@
     color: rgba(255,255,255,0.75);
   }
 
-  .face-top-lid.open {
-    transform: rotateX(205deg) translateZ(65px);
-  }
+  .face-top-lid.open { transform: rotateX(205deg) translateZ(65px); }
 
-  /* 3D 撕裂條（可拖拉） */
   .tear-strip-3d {
     position: absolute;
     top: 12px;
@@ -520,20 +459,8 @@
     transition: transform 0.45s ease-out, opacity 0.4s ease-out;
   }
 
-  /* 拖拉撕裂進度條 */
-  .tear-track-wrap {
-    margin: 6px auto 12px auto;
-    max-width: 300px;
-  }
-
-  .tear-track-label {
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: #354f52;
-    margin-bottom: 5px;
-    display: flex;
-    justify-content: space-between;
-  }
+  .tear-track-wrap { margin: 6px auto 12px auto; max-width: 300px; }
+  .tear-track-label { font-size: 0.8rem; font-weight: bold; color: #354f52; margin-bottom: 5px; display: flex; justify-content: space-between; }
 
   .tear-track {
     position: relative;
@@ -594,22 +521,10 @@
     filter: drop-shadow(0 12px 18px rgba(0,0,0,0.28));
   }
 
-  .reveal-item-3d.popped {
-    transform: translateY(-95px) translateZ(35px) scale(1.18) rotateY(360deg);
-    opacity: 1;
-  }
+  .reveal-item-3d.popped { transform: translateY(-95px) translateZ(35px) scale(1.18) rotateY(360deg); opacity: 1; }
+  .reveal-item-3d.rare-glow { filter: drop-shadow(0 0 22px gold) drop-shadow(0 0 12px #ff85c0); }
 
-  .reveal-item-3d.rare-glow {
-    filter: drop-shadow(0 0 22px gold) drop-shadow(0 0 12px #ff85c0);
-  }
-
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 
   .result-display {
     display: none;
@@ -618,11 +533,7 @@
     animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  .result-display .big-emoji {
-    font-size: 4.8rem;
-    margin: 8px 0;
-    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
-  }
+  .result-display .big-emoji { font-size: 4.8rem; margin: 8px 0; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15)); }
 
   .toast {
     position: fixed;
@@ -647,9 +558,12 @@
     100% { transform: scale(1); opacity: 1; }
   }
 
-  @media (max-width: 650px) {
+  @media (max-width: 780px) {
     .collection-grid { grid-template-columns: repeat(4, 1fr); }
-    .display-case { gap: 14px; padding: 16px; }
+  }
+  @media (max-width: 520px) {
+    .collection-grid { grid-template-columns: repeat(3, 1fr); }
+    .display-case { gap: 12px; padding: 16px; }
   }
 </style>
 </head>
@@ -668,13 +582,21 @@
   <!-- 一中盒 6 個（全 3D 不重複） -->
   <div class="display-case" id="displayCase"></div>
 
-  <!-- 收藏庫與圖鑑 -->
+  <!-- 收藏庫與圖鑑（30款） -->
   <div class="collection">
     <div class="collection-header">
-      <h3>🎒 石頭收藏庫（可隨時變賣換現金）</h3>
+      <h3>🎒 石頭收藏庫（共 30 款，可隨時變賣換現金）</h3>
       <span style="font-size: 0.85rem; color: #666;">
-        總估值：$<span id="totalValue">0</span> ｜ 圖鑑：<span id="unlockedCount">0</span>/7
+        總估值：$<span id="totalValue">0</span> ｜ 圖鑑：<span id="unlockedCount">0</span>/30
       </span>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="全部">全部 (30)</button>
+      <button class="filter-btn" data-filter="一般">一般 (7)</button>
+      <button class="filter-btn" data-filter="稀有">稀有 (8)</button>
+      <button class="filter-btn" data-filter="史詩">史詩 (7)</button>
+      <button class="filter-btn" data-filter="傳說">傳說 (5)</button>
+      <button class="filter-btn" data-filter="隱藏款">隱藏款 (3)</button>
     </div>
     <div class="collection-grid" id="collectionGrid"></div>
   </div>
@@ -685,7 +607,6 @@
       <button class="close-modal" id="closeModalBtn" onclick="closeModal()">&times;</button>
       <h2 id="modalTitle" style="margin: 0 0 4px 0; color: #354f52;">石頭盒 #1</h2>
 
-      <!-- 開箱前 3D 畫面 -->
       <div id="preOpenView">
         <div class="scene-3d" id="scene3d">
           <div class="drag-hint-pill">拖動轉動觀察 · 快速甩動製造聲音</div>
@@ -705,7 +626,6 @@
           </div>
         </div>
 
-        <!-- 拖拉撕開滑軌 -->
         <div class="tear-track-wrap">
           <div class="tear-track-label">
             <span>按住向右拖拉撕開封條 ($300)</span>
@@ -722,7 +642,6 @@
         </div>
       </div>
 
-      <!-- 開箱後結果 -->
       <div class="result-display" id="resultView">
         <span class="rarity-pill" id="resRarity">一般</span>
         <div class="big-emoji" id="resEmoji">🪨</div>
@@ -753,20 +672,57 @@
     prismatic_rare: { baseFreq: 980,  decay: 0.28, hits: 3, gap: 75,  type: 'triangle', noiseVol: 0.08, filterFreq: 3500 }
   };
 
+  // 共 30 款石頭：一般7、稀有8、史詩7、傳說5、隱藏款3
   const MODELS = [
-    { id: 0, name: "浮石團子", emoji: "🫧", rarity: "一般", rClass: "r-common", price: 100, rare: false, material: "porous_light", massFactor: 1.35, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
-    { id: 1, name: "河卵石圓圓", emoji: "🪨", rarity: "稀有", rClass: "r-rare", price: 200, rare: false, material: "smooth_medium", massFactor: 1.0, desc: "被溪水打磨得滑溜溜的卵石，手感非常討喜。" },
-    { id: 2, name: "海玻璃豆", emoji: "🩵", rarity: "稀有", rClass: "r-rare", price: 200, rare: false, material: "smooth_medium", massFactor: 1.05, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
-    { id: 3, name: "黑曜石塊", emoji: "🖤", rarity: "史詩", rClass: "r-epic", price: 250, rare: false, material: "dense_heavy", massFactor: 0.55, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
-    { id: 4, name: "花崗岩磚", emoji: "🧱", rarity: "史詩", rClass: "r-epic", price: 250, rare: false, material: "dense_heavy", massFactor: 0.5, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
-    { id: 5, name: "紫晶簇寶", emoji: "🔮", rarity: "傳說", rClass: "r-legend", price: 500, rare: false, material: "crystal_bright", massFactor: 1.15, desc: "晶面分明的紫水晶簇，晃動時會發出清脆共鳴。" },
-    { id: 6, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true, material: "prismatic_rare", massFactor: 1.25, desc: "6 個中盒才有機會遇見 1 顆的彩虹蛋白石，價值 $2000！" }
+    // === 一般 (7款, $100) ===
+    { id: 0,  name: "浮石團子",   emoji: "🫧", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.35, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
+    { id: 1,  name: "砂岩小餅",   emoji: "🥠", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.25, desc: "表面帶著細緻顆粒感的溫暖砂岩。" },
+    { id: 2,  name: "石灰岩塊",   emoji: "🤍", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.2,  desc: "淡白素雅的沉積岩，常見卻耐看。" },
+    { id: 3,  name: "泥岩丸子",   emoji: "🟤", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.15, desc: "觸感粉粉的小泥岩，圓滾滾的很好捏。" },
+    { id: 4,  name: "頁岩薄片",   emoji: "📄", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.3,  desc: "有著層狀紋理的薄石片，搖起來輕盈。" },
+    { id: 5,  name: "礁石珊瑚",   emoji: "🪸", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.28, desc: "帶著海風氣息的多孔珊瑚礁石。" },
+    { id: 6,  name: "白雲石粒",   emoji: "☁️", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, material: "porous_light",   massFactor: 1.22, desc: "像小雲朵一樣輕軟白淨的礦石。" },
+
+    // === 稀有 (8款, $200) ===
+    { id: 7,  name: "河卵石圓圓", emoji: "🪨", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.0,  desc: "被溪水打磨得滑溜溜的卵石，手感極佳。" },
+    { id: 8,  name: "海玻璃豆",   emoji: "🩵", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.05, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
+    { id: 9,  name: "青玉鵝卵",   emoji: "🟢", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.98, desc: "透著柔和綠意的溪谷青玉石。" },
+    { id: 10, name: "粉晶水滴",   emoji: "🩷", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.02, desc: "圓潤討喜的淺粉色石英石。" },
+    { id: 11, name: "琥珀蜜豆",   emoji: "🟠", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.08, desc: "透出蜂蜜光澤的小顆天然琥珀。" },
+    { id: 12, name: "虎眼貓石",   emoji: "🟡", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.96, desc: "在光線下會閃動金黃貓眼紋的石頭。" },
+    { id: 13, name: "月長霧石",   emoji: "🌙", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 1.04, desc: "表面泛著朦朧月光的溫潤圓石。" },
+    { id: 14, name: "青金藍丸",   emoji: "🔵", rarity: "稀有",   rClass: "r-rare",   price: 200,  rare: false, material: "smooth_medium",  massFactor: 0.95, desc: "深藍底色點綴細碎金砂的優雅寶石。" },
+
+    // === 史詩 (7款, $250) ===
+    { id: 15, name: "黑曜石塊",   emoji: "🖤", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.55, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
+    { id: 16, name: "花崗岩磚",   emoji: "🧱", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.50, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
+    { id: 17, name: "玄武岩柱",   emoji: "⬛", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.52, desc: "深沉堅硬的六角柱狀玄武岩。" },
+    { id: 18, name: "赤鐵重塊",   emoji: "🔩", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.45, desc: "含鐵量高、拿在手上格外墜手的鐵礦石。" },
+    { id: 19, name: "大理石方",   emoji: "🏛️", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.58, desc: "帶有典雅灰白雲紋的厚重雕塑石。" },
+    { id: 20, name: "孔雀石塊",   emoji: "🦚", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.54, desc: "層層綠紋交織的密實孔雀石。" },
+    { id: 21, name: "黃鐵礦方",   emoji: "🪙", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, material: "dense_heavy",    massFactor: 0.48, desc: "像天然金屬積木一樣閃亮的愚人金礦。" },
+
+    // === 傳說 (5款, $500) ===
+    { id: 22, name: "紫晶簇寶",   emoji: "🔮", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.15, desc: "晶面分明的紫水晶簇，晃動時清脆共鳴。" },
+    { id: 23, name: "祖母綠柱",   emoji: "💚", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.12, desc: "翠綠清澈的高貴六方晶柱。" },
+    { id: 24, name: "紅寶石心",   emoji: "❤️", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.10, desc: "如火焰般濃郁飽滿的紅寶石原晶。" },
+    { id: 25, name: "藍寶石星",   emoji: "💙", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.14, desc: "折射出夜空星輝的皇家藍晶體。" },
+    { id: 26, name: "金髮晶球",   emoji: "✨", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, material: "crystal_bright", massFactor: 1.18, desc: "晶體內包覆著細密金絲的稀有水晶球。" },
+
+    // === 隱藏款 (3款, $2000) ===
+    { id: 27, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.25, desc: "6 中盒才有機會遇見的彩虹蛋白石，價值 $2000！" },
+    { id: 28, name: "銀河隕石核", emoji: "🌌", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.28, desc: "來自深空、隱約閃爍星塵流光的夢幻隕石！" },
+    { id: 29, name: "七彩聖鑽王", emoji: "👑", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  material: "prismatic_rare", massFactor: 1.30, desc: "擁有完美折射與彩虹火彩的傳奇隱藏石皇！" }
   ];
+
+  const REGULAR_IDS = MODELS.filter(m => !m.rare).map(m => m.id);
+  const HIDDEN_IDS = MODELS.filter(m => m.rare).map(m => m.id);
 
   let money = INITIAL_MONEY;
   let currentCase = [];
   let inventory = {};
   let everUnlocked = new Set();
+  let currentFilter = '全部';
   let caseNumber = 1;
   let selectedIndex = null;
   let isTearing = false;
@@ -789,7 +745,7 @@
   // 拖拉撕開狀態
   let isDraggingTear = false;
   let tearStartX = 0;
-  let tearProgress = 0; // 0 ~ 1
+  let tearProgress = 0;
   let lastTearSoundTime = 0;
 
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1081,11 +1037,11 @@
   }
 
   function generateCase() {
-    const regularIds = shuffleArray([0, 1, 2, 3, 4, 5]);
-    const selectedIds = regularIds.slice(0, 6);
+    const selectedIds = shuffleArray(REGULAR_IDS).slice(0, 6);
     if (Math.random() < (1 / 6)) {
       const replaceIdx = Math.floor(Math.random() * 6);
-      selectedIds[replaceIdx] = 6;
+      const hiddenPick = HIDDEN_IDS[Math.floor(Math.random() * HIDDEN_IDS.length)];
+      selectedIds[replaceIdx] = hiddenPick;
     }
     currentCase = selectedIds.map(modelId => ({ modelId, opened: false }));
   }
@@ -1164,13 +1120,28 @@
     });
   }
 
+  function initFilterButtons() {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderCollection();
+      });
+    });
+  }
+
   function renderCollection() {
     const grid = document.getElementById('collectionGrid');
     grid.innerHTML = '';
     document.getElementById('unlockedCount').textContent = everUnlocked.size;
     document.getElementById('totalValue').textContent = getTotalInventoryValue();
 
-    MODELS.forEach(model => {
+    const list = currentFilter === '全部'
+      ? MODELS
+      : MODELS.filter(m => m.rarity === currentFilter);
+
+    list.forEach(model => {
       const qty = inventory[model.id] || 0;
       const unlocked = everUnlocked.has(model.id);
       const item = document.createElement('div');
@@ -1301,6 +1272,7 @@
 
   initDrag3D();
   initTearDrag();
+  initFilterButtons();
   initInventory();
   generateCase();
   updateMoneyUI();
