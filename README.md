@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 經濟收藏版</title>
+<title>可愛石頭開盲盒 - 3D 立體開盒版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
     --tray-color: #dcd6ca;
     --box-front: #9ba8a5;
+    --box-side: #84928f;
     --box-top: #c2cbc8;
     --accent: #5c6b73;
     --text-dark: #2f3e46;
@@ -290,8 +291,8 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(4px);
+    background: rgba(20, 28, 30, 0.68);
+    backdrop-filter: blur(5px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -305,13 +306,14 @@
 
   .modal-card {
     background: #fff;
-    padding: 28px;
+    padding: 28px 24px 30px;
     border-radius: 25px;
-    max-width: 410px;
+    max-width: 440px;
     width: 100%;
     text-align: center;
     position: relative;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    overflow: hidden;
   }
 
   .close-modal {
@@ -323,72 +325,187 @@
     color: #999;
     background: none;
     border: none;
+    z-index: 20;
   }
 
-  .interactive-box-wrap {
-    margin: 22px auto 26px auto;
-    width: 180px;
-    height: 220px;
+  /* 3D 舞台與立體紙盒 */
+  .scene-3d {
+    width: 240px;
+    height: 240px;
+    margin: 18px auto 12px auto;
+    perspective: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    perspective: 600px;
   }
 
-  .big-box {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(145deg, var(--box-top), var(--box-front));
-    border-radius: 16px;
-    border: 5px solid #fff;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  .box-shadow-floor {
+    position: absolute;
+    bottom: 24px;
+    width: 150px;
+    height: 36px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.26) 0%, rgba(0,0,0,0) 70%);
+    transform: rotateX(75deg);
+    pointer-events: none;
+    transition: transform 0.4s, opacity 0.4s;
+  }
+
+  .cube-wrapper {
+    width: 130px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-16deg) rotateY(-24deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cube-wrapper.opening-angle {
+    transform: rotateX(-24deg) rotateY(14deg) translateY(20px);
+  }
+
+  .cube-face {
+    position: absolute;
+    box-sizing: border-box;
+    border: 2px solid rgba(255,255,255,0.65);
+    backface-visibility: visible;
+  }
+
+  /* 前面 */
+  .face-front {
+    width: 130px;
+    height: 150px;
+    background: linear-gradient(145deg, #aeb9b6, #8f9e9b);
+    transform: translateZ(65px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    position: relative;
-    overflow: hidden;
+    border-radius: 4px;
   }
 
-  .tear-strip {
+  /* 後面 */
+  .face-back {
+    width: 130px;
+    height: 150px;
+    background: #6c7a77;
+    transform: rotateY(180deg) translateZ(65px);
+    border-radius: 4px;
+  }
+
+  /* 左面 */
+  .face-left {
+    width: 130px;
+    height: 150px;
+    background: #7c8b88;
+    transform: rotateY(-90deg) translateZ(65px);
+    border-radius: 4px;
+  }
+
+  /* 右面 */
+  .face-right {
+    width: 130px;
+    height: 150px;
+    background: #7f8e8b;
+    transform: rotateY(90deg) translateZ(65px);
+    border-radius: 4px;
+  }
+
+  /* 底面 */
+  .face-bottom {
+    width: 130px;
+    height: 130px;
+    background: #52605d;
+    top: 20px;
+    transform: rotateX(-90deg) translateZ(65px);
+  }
+
+  /* 內壁（深色陰影） */
+  .face-inner {
     position: absolute;
-    top: 40px;
+    width: 126px;
+    height: 126px;
+    left: 2px;
+    top: 2px;
+    background: radial-gradient(circle, #2a3436 20%, #151b1c 100%);
+    transform: rotateX(90deg) translateZ(63px);
+    pointer-events: none;
+  }
+
+  /* 頂蓋（以後緣為轉軸掀開） */
+  .face-top-lid {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 0;
     left: 0;
-    width: 100%;
-    height: 36px;
-    background: rgba(255,255,255,0.9);
-    border-top: 3px dashed #354f52;
-    border-bottom: 3px dashed #354f52;
+    background: linear-gradient(145deg, #cfd6d4, #b2beba);
+    border: 2px solid rgba(255,255,255,0.85);
+    transform-origin: top center;
+    transform: rotateX(90deg) translateZ(65px);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    font-size: 1.6rem;
+    color: rgba(255,255,255,0.75);
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.06);
+  }
+
+  .face-top-lid.open {
+    transform: rotateX(205deg) translateZ(65px);
+  }
+
+  /* 3D 撕開拉條 */
+  .tear-strip-3d {
+    position: absolute;
+    top: 12px;
+    left: -2px;
+    width: 134px;
+    height: 28px;
+    background: rgba(255,255,255,0.92);
+    border-top: 2.5px dashed #354f52;
+    border-bottom: 2.5px dashed #354f52;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
     font-weight: bold;
     color: #354f52;
     cursor: pointer;
-    z-index: 5;
-    transition: transform 0.6s ease-in, opacity 0.5s;
+    z-index: 6;
+    transition: transform 0.55s ease-in, opacity 0.45s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
   }
 
-  .tear-strip.tearing {
-    transform: translateX(120%) rotate(15deg);
+  .tear-strip-3d.tearing {
+    transform: translateX(140px) translateZ(40px) rotateZ(24deg) rotateY(45deg);
     opacity: 0;
   }
 
-  .box-lid {
+  /* 從盒中彈出的 3D 石頭 */
+  .reveal-item-3d {
     position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 55px;
-    background: #c2cbc8;
-    border-bottom: 2px solid rgba(0,0,0,0.08);
-    z-index: 3;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    transform-origin: top left;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    transform: translateY(18px) translateZ(0px) scale(0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    filter: drop-shadow(0 12px 18px rgba(0,0,0,0.28));
   }
 
-  .box-lid.open {
-    transform: translateY(-60px) rotate(-35deg);
-    opacity: 0;
+  .reveal-item-3d.popped {
+    transform: translateY(-95px) translateZ(35px) scale(1.18) rotateY(360deg);
+    opacity: 1;
+  }
+
+  .reveal-item-3d.rare-glow {
+    filter: drop-shadow(0 0 22px gold) drop-shadow(0 0 12px #ff85c0);
   }
 
   .modal-actions {
@@ -396,13 +513,14 @@
     gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
+    margin-top: 8px;
   }
 
   .result-display {
     display: none;
     flex-direction: column;
     align-items: center;
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
   .result-display .big-emoji {
@@ -434,37 +552,37 @@
     background: rgba(230, 57, 70, 0.95);
   }
 
-  /* 搖晃動畫（依材質/重量分級） */
-  @keyframes shake-porous {
-    0%, 100% { transform: translate(0, 0) rotate(0); }
-    25% { transform: translate(-10px, -14px) rotate(-9deg); }
-    50% { transform: translate(10px, -18px) rotate(9deg); }
-    75% { transform: translate(-7px, -9px) rotate(-6deg); }
+  /* 3D 搖晃動畫（依材質/重量分級） */
+  @keyframes shake3d-porous {
+    0%, 100% { transform: rotateX(-16deg) rotateY(-24deg); }
+    20% { transform: rotateX(-8deg) rotateY(-38deg) translateY(-18px) rotateZ(-10deg); }
+    45% { transform: rotateX(-24deg) rotateY(-8deg) translateY(-24px) rotateZ(12deg); }
+    70% { transform: rotateX(-10deg) rotateY(-34deg) translateY(-14px) rotateZ(-8deg); }
   }
-  @keyframes shake-smooth {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-11px) rotate(-4deg); }
-    50% { transform: translateX(11px) rotate(4deg); }
-    75% { transform: translateX(-7px) rotate(-2deg); }
+  @keyframes shake3d-smooth {
+    0%, 100% { transform: rotateX(-16deg) rotateY(-24deg); }
+    25% { transform: rotateX(-16deg) rotateY(-38deg) translateX(-16px) rotateZ(-5deg); }
+    50% { transform: rotateX(-16deg) rotateY(-10deg) translateX(16px) rotateZ(5deg); }
+    75% { transform: rotateX(-16deg) rotateY(-32deg) translateX(-10px) rotateZ(-3deg); }
   }
-  @keyframes shake-dense {
-    0%, 100% { transform: translate(0, 0); }
-    25% { transform: translate(-3px, 4px) rotate(-1.5deg); }
-    50% { transform: translate(3px, 3px) rotate(1.5deg); }
-    75% { transform: translate(-2px, 4px) rotate(-1deg); }
+  @keyframes shake3d-dense {
+    0%, 100% { transform: rotateX(-16deg) rotateY(-24deg); }
+    25% { transform: rotateX(-20deg) rotateY(-26deg) translateY(6px); }
+    50% { transform: rotateX(-14deg) rotateY(-21deg) translateY(4px); }
+    75% { transform: rotateX(-19deg) rotateY(-25deg) translateY(6px); }
   }
-  @keyframes shake-crystal {
-    0%, 100% { transform: rotate(0); }
-    15% { transform: rotate(-7deg) translateY(-4px); }
-    30% { transform: rotate(7deg) translateY(-2px); }
-    45% { transform: rotate(-6deg) translateY(-5px); }
-    60% { transform: rotate(6deg) translateY(-2px); }
+  @keyframes shake3d-crystal {
+    0%, 100% { transform: rotateX(-16deg) rotateY(-24deg); }
+    16% { transform: rotateX(-22deg) rotateY(-34deg) translateY(-8px) rotateZ(-6deg); }
+    32% { transform: rotateX(-10deg) rotateY(-14deg) translateY(-5px) rotateZ(6deg); }
+    48% { transform: rotateX(-20deg) rotateY(-32deg) translateY(-9px) rotateZ(-5deg); }
+    64% { transform: rotateX(-12deg) rotateY(-16deg) translateY(-4px) rotateZ(5deg); }
   }
-  @keyframes shake-prismatic {
-    0%, 100% { transform: scale(1) rotate(0); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
-    25% { transform: scale(1.05) rotate(-6deg); box-shadow: 0 0 25px rgba(255, 215, 0, 0.85); }
-    50% { transform: scale(1.08) rotate(6deg); box-shadow: 0 0 35px rgba(255, 105, 180, 0.85); }
-    75% { transform: scale(1.05) rotate(-4deg); box-shadow: 0 0 25px rgba(135, 206, 250, 0.85); }
+  @keyframes shake3d-prismatic {
+    0%, 100% { transform: rotateX(-16deg) rotateY(-24deg) scale(1); }
+    25% { transform: rotateX(-10deg) rotateY(-42deg) scale(1.06) translateY(-10px); }
+    50% { transform: rotateX(-24deg) rotateY(-6deg) scale(1.09) translateY(-14px); }
+    75% { transform: rotateX(-12deg) rotateY(-36deg) scale(1.05) translateY(-8px); }
   }
   @keyframes popIn {
     0% { transform: scale(0.3); opacity: 0; }
@@ -503,21 +621,28 @@
     <div class="collection-grid" id="collectionGrid"></div>
   </div>
 
-  <!-- 開箱互動彈窗 -->
+  <!-- 3D 開箱互動彈窗 -->
   <div class="modal-overlay" id="modal">
     <div class="modal-card">
       <button class="close-modal" id="closeModalBtn" onclick="closeModal()">&times;</button>
-      <h2 id="modalTitle" style="margin: 0 0 5px 0; color: #354f52;">石頭盒 #1</h2>
+      <h2 id="modalTitle" style="margin: 0 0 4px 0; color: #354f52;">石頭盒 #1</h2>
 
-      <!-- 開箱前畫面 -->
+      <!-- 開箱前 3D 畫面 -->
       <div id="preOpenView">
-        <div class="interactive-box-wrap">
-          <div class="big-box" id="bigBox">
-            <div class="box-lid" id="boxLid"></div>
-            <div class="tear-strip" id="tearStrip" onclick="tearOpenBox()">
-              ✂️ 點擊撕開 ($300)
+        <div class="scene-3d">
+          <div class="box-shadow-floor" id="floorShadow"></div>
+          <div class="cube-wrapper" id="cubeWrapper">
+            <div class="cube-face face-back"></div>
+            <div class="cube-face face-left"></div>
+            <div class="cube-face face-right"></div>
+            <div class="cube-face face-bottom"></div>
+            <div class="face-inner"></div>
+            <div class="reveal-item-3d" id="revealItem3d">🪨</div>
+            <div class="face-top-lid" id="boxLid">✦</div>
+            <div class="cube-face face-front">
+              <div class="tear-strip-3d" id="tearStrip" onclick="tearOpenBox()">✂️ 撕開 ($300)</div>
+              <div style="font-size: 3.1rem; margin-top: 28px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.18));">🪨</div>
             </div>
-            <div style="font-size: 4rem; margin-top: 30px; opacity: 0.9;">🪨</div>
           </div>
         </div>
 
@@ -550,55 +675,54 @@
   const BOX_COST = 300;
   const INITIAL_MONEY = 3000;
 
-  // 聲音材質/重量檔位定義（統一由材質與重量決定音色）
+  // 聲音材質/重量檔位定義
   const SOUND_PROFILES = {
-    porous_light:   { baseFreq: 420,  decay: 0.08, hits: 3, gap: 95,  type: 'triangle', noiseVol: 0.14, filterFreq: 2600 }, // 輕盈多孔（沙沙+輕敲）
-    smooth_medium:  { baseFreq: 290,  decay: 0.12, hits: 2, gap: 130, type: 'sine',     noiseVol: 0.04, filterFreq: 900  }, // 圓潤中量（溫潤悶響）
-    dense_heavy:    { baseFreq: 115,  decay: 0.16, hits: 2, gap: 160, type: 'sine',     noiseVol: 0.02, filterFreq: 380  }, // 厚重高密度（低沉厚實）
-    crystal_bright: { baseFreq: 1480, decay: 0.18, hits: 4, gap: 75,  type: 'sine',     noiseVol: 0.03, filterFreq: 4200 }, // 晶體清脆（高頻叮咚）
-    prismatic_rare: { baseFreq: 980,  decay: 0.28, hits: 4, gap: 90,  type: 'triangle', noiseVol: 0.08, filterFreq: 3500 }  // 彩虹共鳴（和弦泛音）
+    porous_light:   { baseFreq: 420,  decay: 0.08, hits: 3, gap: 95,  type: 'triangle', noiseVol: 0.14, filterFreq: 2600 },
+    smooth_medium:  { baseFreq: 290,  decay: 0.12, hits: 2, gap: 130, type: 'sine',     noiseVol: 0.04, filterFreq: 900  },
+    dense_heavy:    { baseFreq: 115,  decay: 0.16, hits: 2, gap: 160, type: 'sine',     noiseVol: 0.02, filterFreq: 380  },
+    crystal_bright: { baseFreq: 1480, decay: 0.18, hits: 4, gap: 75,  type: 'sine',     noiseVol: 0.03, filterFreq: 4200 },
+    prismatic_rare: { baseFreq: 980,  decay: 0.28, hits: 4, gap: 90,  type: 'triangle', noiseVol: 0.08, filterFreq: 3500 }
   };
 
-  // 7 款可愛石頭：一般(1款:100)、稀有(2款:200)、史詩(2款:250)、傳說(1款:500)、隱藏款(1款:2000)
+  // 7 款可愛石頭
   const MODELS = [
     {
       id: 0, name: "浮石團子", emoji: "🫧", rarity: "一般", rClass: "r-common", price: 100, rare: false,
-      material: "porous_light", shakeAnim: "shake-porous",
+      material: "porous_light", shakeAnim: "shake3d-porous",
       desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。"
     },
     {
       id: 1, name: "河卵石圓圓", emoji: "🪨", rarity: "稀有", rClass: "r-rare", price: 200, rare: false,
-      material: "smooth_medium", shakeAnim: "shake-smooth",
+      material: "smooth_medium", shakeAnim: "shake3d-smooth",
       desc: "被溪水打磨得滑溜溜的卵石，手感非常討喜。"
     },
     {
       id: 2, name: "海玻璃豆", emoji: "🩵", rarity: "稀有", rClass: "r-rare", price: 200, rare: false,
-      material: "smooth_medium", shakeAnim: "shake-smooth",
+      material: "smooth_medium", shakeAnim: "shake3d-smooth",
       desc: "帶著淡淡海藍光澤的磨砂玻璃石。"
     },
     {
       id: 3, name: "黑曜石塊", emoji: "🖤", rarity: "史詩", rClass: "r-epic", price: 250, rare: false,
-      material: "dense_heavy", shakeAnim: "shake-dense",
+      material: "dense_heavy", shakeAnim: "shake3d-dense",
       desc: "高密度火山玻璃，沉甸甸的很有份量感。"
     },
     {
       id: 4, name: "花崗岩磚", emoji: "🧱", rarity: "史詩", rClass: "r-epic", price: 250, rare: false,
-      material: "dense_heavy", shakeAnim: "shake-dense",
+      material: "dense_heavy", shakeAnim: "shake3d-dense",
       desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。"
     },
     {
       id: 5, name: "紫晶簇寶", emoji: "🔮", rarity: "傳說", rClass: "r-legend", price: 500, rare: false,
-      material: "crystal_bright", shakeAnim: "shake-crystal",
+      material: "crystal_bright", shakeAnim: "shake3d-crystal",
       desc: "晶面分明的紫水晶簇，晃動時會發出清脆共鳴。"
     },
     {
       id: 6, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,
-      material: "prismatic_rare", shakeAnim: "shake-prismatic",
+      material: "prismatic_rare", shakeAnim: "shake3d-prismatic",
       desc: "6 個中盒才有機會遇見 1 顆的彩虹蛋白石，價值 $2000！"
     }
   ];
 
-  // 狀態變數
   let money = INITIAL_MONEY;
   let currentCase = [];
   let inventory = {};
@@ -649,7 +773,6 @@
     noise.start();
   }
 
-  // 依材質與重量統一合成搖晃音效
   function playMaterialShakeSound(materialKey) {
     const profile = SOUND_PROFILES[materialKey] || SOUND_PROFILES.smooth_medium;
     for (let i = 0; i < profile.hits; i++) {
@@ -693,17 +816,13 @@
     return copy;
   }
 
-  // 一中盒 6 個皆不重複
   function generateCase() {
-    const regularIds = shuffleArray([0, 1, 2, 3, 4, 5]); // 6 款常規不重複
+    const regularIds = shuffleArray([0, 1, 2, 3, 4, 5]);
     const selectedIds = regularIds.slice(0, 6);
-
-    // 6 中盒有 1 盒會有隱藏款（替換其中 1 個，仍保持 6 個不重複）
     if (Math.random() < (1 / 6)) {
       const replaceIdx = Math.floor(Math.random() * 6);
       selectedIds[replaceIdx] = 6;
     }
-
     currentCase = selectedIds.map(modelId => ({ modelId, opened: false }));
   }
 
@@ -812,13 +931,25 @@
     isTearing = false;
     waitingDecision = false;
 
+    const model = MODELS[currentCase[index].modelId];
+
     document.getElementById('closeModalBtn').style.display = 'block';
     document.getElementById('modalTitle').textContent = `石頭盒 #${index + 1}`;
     document.getElementById('preOpenView').style.display = 'block';
     document.getElementById('resultView').style.display = 'none';
+
+    // 重置 3D 狀態
+    const cube = document.getElementById('cubeWrapper');
+    cube.style.animation = 'none';
+    cube.classList.remove('opening-angle');
+
     document.getElementById('tearStrip').classList.remove('tearing');
     document.getElementById('boxLid').classList.remove('open');
-    document.getElementById('bigBox').style.animation = 'none';
+
+    const reveal3d = document.getElementById('revealItem3d');
+    reveal3d.textContent = model.emoji;
+    reveal3d.classList.remove('popped', 'rare-glow');
+    if (model.rare) reveal3d.classList.add('rare-glow');
 
     const canAfford = money >= BOX_COST;
     document.getElementById('confirmOpenBtn').disabled = !canAfford;
@@ -834,13 +965,12 @@
 
   function shakeBox() {
     if (selectedIndex === null || isTearing) return;
-    const box = currentCase[selectedIndex];
-    const model = MODELS[box.modelId];
-    const bigBox = document.getElementById('bigBox');
+    const model = MODELS[currentCase[selectedIndex].modelId];
+    const cube = document.getElementById('cubeWrapper');
 
-    bigBox.style.animation = 'none';
-    bigBox.offsetHeight;
-    bigBox.style.animation = `${model.shakeAnim} 0.6s ease-in-out`;
+    cube.style.animation = 'none';
+    cube.offsetHeight;
+    cube.style.animation = `${model.shakeAnim} 0.65s ease-in-out`;
 
     playMaterialShakeSound(model.material);
   }
@@ -856,21 +986,32 @@
     updateMoneyUI();
     isTearing = true;
 
+    const cube = document.getElementById('cubeWrapper');
     const strip = document.getElementById('tearStrip');
     const lid = document.getElementById('boxLid');
+    const reveal3d = document.getElementById('revealItem3d');
 
+    // 步驟 1：轉到開盒視角並撕開拉條
+    cube.classList.add('opening-angle');
     playTearSound();
     strip.classList.add('tearing');
 
+    // 步驟 2：掀開 3D 頂蓋
     setTimeout(() => {
       lid.classList.add('open');
       playTone(523.25, 'sine', 0.2, 0.14);
       setTimeout(() => playTone(659.25, 'sine', 0.25, 0.14), 100);
-    }, 350);
+    }, 380);
 
+    // 步驟 3：石頭從 3D 盒內旋轉彈出
+    setTimeout(() => {
+      reveal3d.classList.add('popped');
+    }, 620);
+
+    // 步驟 4：切換至結算畫面
     setTimeout(() => {
       revealResult();
-    }, 850);
+    }, 1500);
   }
 
   function revealResult() {
@@ -926,7 +1067,6 @@
     closeModal();
   }
 
-  // 啟動遊戲
   initInventory();
   generateCase();
   updateMoneyUI();
