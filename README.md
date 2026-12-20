@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 警衛偷搖全3D最終版</title>
+<title>可愛石頭開盲盒 - 自動變現＆警衛怒氣抓包版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
@@ -164,8 +164,7 @@
   .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #3f4b52; }
   .btn:disabled { background: #ccc; box-shadow: 0 4px 0 #aaa; cursor: not-allowed; }
   .btn-secondary { background: #52796f; box-shadow: 0 4px 0 #354f52; }
-  .btn-sell { background: #e9c46a; color: #3f3218; box-shadow: 0 4px 0 #c9a24b; }
-  .btn-small { padding: 4px 8px; font-size: 0.7rem; border-radius: 12px; box-shadow: 0 2px 0 #c9a24b; margin-top: 5px; }
+  .btn-danger { background: #d62828; box-shadow: 0 4px 0 #9b1c1c; }
 
   /* 中盒 3D 展示櫃 */
   .display-case {
@@ -370,7 +369,7 @@
     background: #fff;
     padding: 22px 24px 26px;
     border-radius: 25px;
-    max-width: 450px;
+    max-width: 460px;
     width: 100%;
     text-align: center;
     position: relative;
@@ -403,6 +402,31 @@
     background: none;
     border: none;
     z-index: 20;
+  }
+
+  /* 被抓包怒氣表情 Overlay */
+  .angry-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(214, 40, 40, 0.95);
+    color: #fff;
+    z-index: 30;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    animation: angerShake 0.28s infinite alternate;
+  }
+  .angry-overlay.active { display: flex; }
+  .angry-face { font-size: 5.2rem; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35)); }
+  .angry-title { font-size: 1.55rem; font-weight: 900; letter-spacing: 1px; }
+  .angry-sub { font-size: 0.95rem; opacity: 0.95; }
+
+  @keyframes angerShake {
+    0% { transform: translateX(-6px) rotate(-1.5deg); }
+    100% { transform: translateX(6px) rotate(1.5deg); }
   }
 
   .scene-3d {
@@ -632,6 +656,37 @@
 
   .result-display .big-emoji { font-size: 4.8rem; margin: 8px 0; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15)); }
 
+  /* 換中盒預覽清單 */
+  .preview-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 14px 0 10px;
+    text-align: left;
+  }
+
+  .preview-row {
+    background: #f6f8f7;
+    border: 1.5px solid #dce3e0;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .preview-row.opened-row { opacity: 0.55; background: #efefef; }
+  .preview-total {
+    background: #e9f5f3;
+    color: #2a9d8f;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+
   .toast {
     position: fixed;
     bottom: 25px;
@@ -661,6 +716,7 @@
   @media (max-width: 520px) {
     .collection-grid { grid-template-columns: repeat(3, 1fr); }
     .display-case { gap: 12px; padding: 16px; }
+    .preview-list { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -683,19 +739,19 @@
     <span class="money-badge">💰 資金：$<span id="moneyDisplay">3000</span></span>
     <span>單盒價格：<strong>$300</strong></span>
     <span>中盒：#<span id="caseCount">1</span></span>
-    <button class="btn btn-secondary" onclick="newCase()">🔄 更換新中盒</button>
+    <button class="btn btn-secondary" onclick="openCasePreviewModal()">🔄 更換新中盒</button>
     <button class="btn" id="restartBtn" onclick="resetGame()" style="display:none;">🔁 重新開始遊戲</button>
   </div>
 
   <!-- 一中盒 6 個（全 3D 不重複） -->
   <div class="display-case" id="displayCase"></div>
 
-  <!-- 收藏庫與圖鑑（30款） -->
+  <!-- 收藏庫與圖鑑（抽到自動賣出，僅展示解鎖與累計） -->
   <div class="collection">
     <div class="collection-header">
-      <h3>🎒 石頭收藏庫（共 30 款，每款獨立音效，可隨時變賣）</h3>
+      <h3>🎒 石頭圖鑑與抽到紀錄（共 30 款 · 抽到自動賣出變現）</h3>
       <span style="font-size: 0.85rem; color: #666;">
-        總估值：$<span id="totalValue">0</span> ｜ 圖鑑：<span id="unlockedCount">0</span>/30
+        累計售出：$<span id="totalSoldValue">0</span> ｜ 圖鑑：<span id="unlockedCount">0</span>/30
       </span>
     </div>
     <div class="filter-bar" id="filterBar">
@@ -712,6 +768,12 @@
   <!-- 3D 開箱互動彈窗 -->
   <div class="modal-overlay" id="modal">
     <div class="modal-card">
+      <div class="angry-overlay" id="angryOverlay">
+        <div class="angry-face">😡💢</div>
+        <div class="angry-title">被警衛抓包偷搖了！</div>
+        <div class="angry-sub">強制扣款 $300 買下這盒，馬上開箱！</div>
+      </div>
+
       <button class="close-modal" id="closeModalBtn" onclick="closeModal()">&times;</button>
       <div class="modal-guard-tag" id="modalGuardTag">🟢 警衛背對中 · 可偷搖</div>
       <h2 id="modalTitle" style="margin: 0 0 4px 0; color: #354f52;">石頭盒 #1</h2>
@@ -756,13 +818,27 @@
         <div class="big-emoji" id="resEmoji">🪨</div>
         <h2 id="resName" style="margin: 4px 0;">浮石團子</h2>
         <div style="font-size: 1.15rem; font-weight: bold; color: var(--money-color); margin-bottom: 6px;">
-          市價：$<span id="resPrice">100</span>
+          已自動賣出：+$<span id="resPrice">100</span>
         </div>
         <p id="resDesc" style="color: #666; font-size: 0.88rem; margin: 0 0 18px 0;"></p>
         <div class="modal-actions">
-          <button class="btn btn-sell" onclick="sellCurrentPull()">💰 立即賣掉 (+$<span id="sellBtnPrice">100</span>)</button>
-          <button class="btn btn-secondary" onclick="keepCurrentPull()">📥 放入收藏庫</button>
+          <button class="btn btn-secondary" onclick="closeModal()">✅ 繼續挑下一盒</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 換中盒前：展示未抽盲盒內容物與價值彈窗 -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-card">
+      <button class="close-modal" onclick="closePreviewModal()">&times;</button>
+      <h2 style="margin: 0 0 6px 0; color: #354f52;">📦 本中盒未抽內容物一覽</h2>
+      <div style="font-size: 0.85rem; color: #666;">確認目前剩餘盲盒內容與價值後，再生成全新一中盒</div>
+      <div class="preview-list" id="previewList"></div>
+      <div class="preview-total" id="previewTotal">未抽剩餘總價值：$0</div>
+      <div class="modal-actions">
+        <button class="btn" onclick="closePreviewModal()">取消</button>
+        <button class="btn btn-secondary" onclick="confirmGenerateNewCase()">✨ 確認並生成新中盒</button>
       </div>
     </div>
   </div>
@@ -814,8 +890,9 @@
   const HIDDEN_IDS = MODELS.filter(m => m.rare).map(m => m.id);
 
   let money = INITIAL_MONEY;
+  let totalSoldValue = 0;
   let currentCase = [];
-  let inventory = {};
+  let pullCounts = {};
   let everUnlocked = new Set();
   let currentFilter = '全部';
   let caseNumber = 1;
@@ -827,7 +904,7 @@
   // 警衛狀態：'back' | 'warning' | 'facing'
   let guardState = 'back';
   let guardTimer = 0;
-  let guardDuration = 4200;
+  let guardDuration = 22000;
   let caughtTriggered = false;
 
   // 3D 拖動與甩動狀態
@@ -891,8 +968,9 @@
   }
 
   function playAlarmSound() {
-    playTone(740, 'sawtooth', 0.18, 0.14);
-    setTimeout(() => playTone(520, 'sawtooth', 0.24, 0.14), 160);
+    playTone(740, 'sawtooth', 0.22, 0.16);
+    setTimeout(() => playTone(520, 'sawtooth', 0.26, 0.16), 170);
+    setTimeout(() => playTone(820, 'sawtooth', 0.24, 0.16), 360);
   }
 
   function playModelUniqueSound(model, intensity = 1) {
@@ -930,7 +1008,7 @@
     toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
   }
 
-  // 警衛循環系統
+  // 警衛循環：背對延長5倍 (19~31s)，面對延長2倍 (4.4~7.0s)
   function setGuardState(nextState) {
     guardState = nextState;
     guardTimer = 0;
@@ -944,23 +1022,23 @@
     modalTag.classList.remove('warning', 'facing');
 
     if (nextState === 'back') {
-      guardDuration = 3800 + Math.random() * 2400;
+      guardDuration = (3800 + Math.random() * 2400) * 5;
       avatar.textContent = '🧥';
-      title.textContent = '警衛背對中 — 可以偷搖盒子！';
+      title.textContent = '警衛背對中 — 可以安心偷搖盒子！';
       modalTag.textContent = '🟢 警衛背對中 · 可偷搖';
     } else if (nextState === 'warning') {
-      guardDuration = 1200;
+      guardDuration = 1400;
       banner.classList.add('warning');
       modalTag.classList.add('warning');
       avatar.textContent = '👀';
       title.textContent = '警衛準備轉頭了！快停手！';
       modalTag.textContent = '🟡 警衛轉頭中 · 準備停手';
     } else {
-      guardDuration = 2200 + Math.random() * 1300;
+      guardDuration = (2200 + Math.random() * 1300) * 2;
       banner.classList.add('facing');
       modalTag.classList.add('facing');
       avatar.textContent = '🚨';
-      title.textContent = '警衛面對你！搖晃會被抓包強制買下！';
+      title.textContent = '警衛面對你！搖晃會先怒氣抓包再強制買下！';
       modalTag.textContent = '🔴 警衛面對你 · 禁止搖晃';
     }
   }
@@ -982,7 +1060,7 @@
         else if (guardState === 'warning') setGuardState('facing');
         else setGuardState('back');
       }
-    }, 80);
+    }, 100);
   }
 
   function forceBuyWhenCaught() {
@@ -1006,8 +1084,15 @@
       updateMoneyUI();
     }
 
-    showToast('🚨 被警衛發現偷搖！強制買下 $300！', true);
-    completeTearOpen();
+    // 先展示生氣表情，再強制開盲盒
+    const angryOverlay = document.getElementById('angryOverlay');
+    document.getElementById('closeModalBtn').style.display = 'none';
+    angryOverlay.classList.add('active');
+
+    setTimeout(() => {
+      angryOverlay.classList.remove('active');
+      completeTearOpen();
+    }, 1150);
   }
 
   function applyCubeTransform() {
@@ -1059,7 +1144,6 @@
       const reversed = (dirX !== 0 && dirX !== lastDirX) || (dirY !== 0 && dirY !== lastDirY);
 
       if (speed > 0.65 && (reversed || now - lastSoundTime > 160)) {
-        // 警衛面對時搖晃 -> 抓包強制買下
         if (guardState === 'facing') {
           forceBuyWhenCaught();
           return;
@@ -1127,7 +1211,7 @@
     const beginTear = (e) => {
       if (isTearing || waitingDecision || caughtTriggered || selectedIndex === null) return;
       if (money < BOX_COST && !hasPaidForCurrentBox) {
-        showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
+        showToast('資金不足 $300！', true);
         return;
       }
       isDraggingTear = true;
@@ -1176,7 +1260,7 @@
     if (isTearing || selectedIndex === null) return;
     if (!hasPaidForCurrentBox) {
       if (money < BOX_COST) {
-        showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
+        showToast('資金不足 $300！', true);
         updateTearVisual(0);
         return;
       }
@@ -1219,9 +1303,9 @@
     }, 1460);
   }
 
-  function initInventory() {
-    inventory = {};
-    MODELS.forEach(m => inventory[m.id] = 0);
+  function initPullCounts() {
+    pullCounts = {};
+    MODELS.forEach(m => pullCounts[m.id] = 0);
   }
 
   function shuffleArray(arr) {
@@ -1243,11 +1327,44 @@
     currentCase = selectedIds.map(modelId => ({ modelId, opened: false }));
   }
 
-  function newCase() {
+  // 先展示未抽盲盒內容物與價值，再生成新的中盒
+  function openCasePreviewModal() {
+    const listEl = document.getElementById('previewList');
+    listEl.innerHTML = '';
+    let remainingValue = 0;
+    let remainingCount = 0;
+
+    currentCase.forEach((box, idx) => {
+      const model = MODELS[box.modelId];
+      if (!box.opened) {
+        remainingValue += model.price;
+        remainingCount++;
+      }
+      const row = document.createElement('div');
+      row.className = 'preview-row' + (box.opened ? ' opened-row' : '');
+      row.innerHTML = `
+        <span>#${idx + 1} ${model.emoji} <strong>${model.name}</strong></span>
+        <span>${box.opened ? '已抽' : '$' + model.price}</span>
+      `;
+      listEl.appendChild(row);
+    });
+
+    document.getElementById('previewTotal').textContent =
+      `未抽剩餘 ${remainingCount} 盒 · 總價值 $${remainingValue}`;
+    document.getElementById('previewModal').classList.add('active');
+  }
+
+  function closePreviewModal() {
+    document.getElementById('previewModal').classList.remove('active');
+  }
+
+  function confirmGenerateNewCase() {
+    closePreviewModal();
     caseNumber++;
     document.getElementById('caseCount').textContent = caseNumber;
     generateCase();
     renderCase();
+    showToast(`已生成全新第 #${caseNumber} 中盒！`);
   }
 
   function updateMoneyUI() {
@@ -1255,21 +1372,17 @@
     checkBankrupt();
   }
 
-  function getTotalInventoryValue() {
-    return MODELS.reduce((sum, m) => sum + (inventory[m.id] || 0) * m.price, 0);
-  }
-
   function checkBankrupt() {
-    const totalVal = getTotalInventoryValue();
     const restartBtn = document.getElementById('restartBtn');
-    restartBtn.style.display = (money < BOX_COST && totalVal + money < BOX_COST) ? 'inline-block' : 'none';
+    restartBtn.style.display = money < BOX_COST ? 'inline-block' : 'none';
   }
 
   function resetGame() {
     money = INITIAL_MONEY;
+    totalSoldValue = 0;
     caseNumber = 1;
     everUnlocked = new Set();
-    initInventory();
+    initPullCounts();
     generateCase();
     document.getElementById('caseCount').textContent = caseNumber;
     updateMoneyUI();
@@ -1292,7 +1405,7 @@
           <div class="mini-opened-card ${model.rare ? 'rare' : ''}">
             <div style="font-size:2.5rem;">${model.emoji}</div>
             <span class="rarity-pill ${model.rClass}">${model.rarity}</span>
-            <div class="mini-tag">$${model.price}</div>
+            <div class="mini-tag">已售 +$${model.price}</div>
           </div>
         `;
       } else {
@@ -1332,41 +1445,28 @@
     const grid = document.getElementById('collectionGrid');
     grid.innerHTML = '';
     document.getElementById('unlockedCount').textContent = everUnlocked.size;
-    document.getElementById('totalValue').textContent = getTotalInventoryValue();
+    document.getElementById('totalSoldValue').textContent = totalSoldValue;
 
     const list = currentFilter === '全部'
       ? MODELS
       : MODELS.filter(m => m.rarity === currentFilter);
 
     list.forEach(model => {
-      const qty = inventory[model.id] || 0;
+      const qty = pullCounts[model.id] || 0;
       const unlocked = everUnlocked.has(model.id);
       const item = document.createElement('div');
-      item.className = 'col-item ' + (qty > 0 ? 'owned' : 'locked') + (model.rare ? ' rare-slot' : '');
+      item.className = 'col-item ' + (unlocked ? 'owned' : 'locked') + (model.rare ? ' rare-slot' : '');
 
       item.innerHTML = `
         <span class="rarity-pill ${model.rClass}">${model.rarity}</span>
         <div class="emoji">${unlocked ? model.emoji : '❓'}</div>
         <div style="font-weight:bold;">${unlocked ? model.name : '未解鎖'}</div>
         <div class="val-text">$${model.price}</div>
-        <div class="qty-badge">持有: ${qty}</div>
-        ${qty > 0 ? `<button class="btn btn-sell btn-small" onclick="sellFromInventory(${model.id})">賣出 1 個</button>` : ''}
+        <div class="qty-badge">抽到: ${qty}</div>
       `;
       grid.appendChild(item);
     });
     checkBankrupt();
-  }
-
-  function sellFromInventory(modelId) {
-    if ((inventory[modelId] || 0) <= 0) return;
-    const model = MODELS[modelId];
-    inventory[modelId]--;
-    money += model.price;
-    playTone(880, 'sine', 0.12, 0.1);
-    setTimeout(() => playTone(1174.66, 'sine', 0.15, 0.1), 80);
-    updateMoneyUI();
-    renderCollection();
-    showToast(`賣出【${model.name}】獲得 $${model.price}！`);
   }
 
   function openModal(index) {
@@ -1380,6 +1480,7 @@
 
     const model = MODELS[currentCase[index].modelId];
 
+    document.getElementById('angryOverlay').classList.remove('active');
     document.getElementById('closeModalBtn').style.display = 'block';
     document.getElementById('modalTitle').textContent = `石頭盒 #${index + 1}`;
     document.getElementById('preOpenView').style.display = 'block';
@@ -1420,9 +1521,16 @@
     box.opened = true;
     const model = MODELS[box.modelId];
     everUnlocked.add(model.id);
-    waitingDecision = true;
+    pullCounts[model.id] = (pullCounts[model.id] || 0) + 1;
 
-    document.getElementById('closeModalBtn').style.display = 'none';
+    // 抽到自動賣出並入帳
+    money += model.price;
+    totalSoldValue += model.price;
+    updateMoneyUI();
+
+    waitingDecision = false;
+    document.getElementById('angryOverlay').classList.remove('active');
+    document.getElementById('closeModalBtn').style.display = 'block';
     document.getElementById('preOpenView').style.display = 'none';
     const resultView = document.getElementById('resultView');
     resultView.style.display = 'flex';
@@ -1434,43 +1542,24 @@
     document.getElementById('resEmoji').textContent = model.emoji;
     document.getElementById('resName').textContent = model.name;
     document.getElementById('resPrice').textContent = model.price;
-    document.getElementById('sellBtnPrice').textContent = model.price;
     document.getElementById('resDesc').textContent = model.desc;
 
     if (model.rare) {
       playModelUniqueSound(model, 1.5);
+    } else {
+      playTone(880, 'sine', 0.12, 0.1);
+      setTimeout(() => playTone(1174.66, 'sine', 0.15, 0.1), 80);
     }
 
+    showToast(`抽到【${model.name}】，已自動賣出 +$${model.price}！`);
     renderCase();
     renderCollection();
-  }
-
-  function sellCurrentPull() {
-    if (selectedIndex === null) return;
-    const model = MODELS[currentCase[selectedIndex].modelId];
-    money += model.price;
-    playTone(880, 'sine', 0.12, 0.1);
-    setTimeout(() => playTone(1174.66, 'sine', 0.15, 0.1), 80);
-    updateMoneyUI();
-    showToast(`已賣出【${model.name}】，獲得 $${model.price}！`);
-    waitingDecision = false;
-    closeModal();
-  }
-
-  function keepCurrentPull() {
-    if (selectedIndex === null) return;
-    const model = MODELS[currentCase[selectedIndex].modelId];
-    inventory[model.id] = (inventory[model.id] || 0) + 1;
-    renderCollection();
-    showToast(`已將【${model.name}】放入收藏庫！`);
-    waitingDecision = false;
-    closeModal();
   }
 
   initDrag3D();
   initTearDrag();
   initFilterButtons();
-  initInventory();
+  initPullCounts();
   generateCase();
   updateMoneyUI();
   renderCase();
