@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 3D 拖動互動版</title>
+<title>可愛石頭開盲盒 - 全 3D 拖拉撕開版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
     --tray-color: #dcd6ca;
     --box-front: #9ba8a5;
-    --box-side: #84928f;
+    --box-side: #7f8e8b;
     --box-top: #c2cbc8;
     --accent: #5c6b73;
     --text-dark: #2f3e46;
@@ -112,86 +112,152 @@
     margin-top: 5px;
   }
 
-  /* 中盒容器 */
+  /* 中盒 3D 展示櫃 */
   .display-case {
     background: var(--tray-color);
-    padding: 25px;
-    border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1), inset 0 -5px 0 rgba(0,0,0,0.05);
+    padding: 28px 24px;
+    border-radius: 22px;
+    box-shadow: 0 16px 32px rgba(0,0,0,0.12), inset 0 -5px 0 rgba(0,0,0,0.06);
     border: 4px solid #fff;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 560px;
+    gap: 24px;
+    max-width: 600px;
     width: 100%;
     margin-bottom: 25px;
   }
 
-  /* 單個盲盒 */
-  .blind-box {
-    aspect-ratio: 1 / 1.25;
-    background: linear-gradient(135deg, var(--box-top) 0%, var(--box-front) 100%);
-    border-radius: 12px;
-    border: 3px solid #fff;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  /* 3D 迷你盲盒槽位 */
+  .mini-scene {
+    height: 155px;
+    perspective: 700px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     position: relative;
-    transition: transform 0.2s, box-shadow 0.2s;
-    overflow: hidden;
   }
 
-  .blind-box:hover:not(.opened) {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
-  }
-
-  .blind-box.opened {
-    background: #fff;
-    border: 3px dashed #cfd4d2;
-    box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+  .mini-scene.opened {
     cursor: default;
   }
 
-  .blind-box .box-label {
-    background: rgba(255,255,255,0.88);
-    padding: 3px 9px;
-    border-radius: 10px;
-    font-size: 0.78rem;
-    font-weight: bold;
-    color: #354f52;
-    margin-top: 6px;
+  .mini-cube {
+    width: 82px;
+    height: 98px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-16deg) rotateY(-24deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .blind-box .price-tag {
+  .mini-scene:not(.opened):hover .mini-cube {
+    transform: rotateX(-22deg) rotateY(-12deg) translateY(-10px) scale(1.06);
+  }
+
+  .mini-face {
     position: absolute;
-    top: 6px;
-    right: 6px;
-    background: rgba(0,0,0,0.22);
+    box-sizing: border-box;
+    border: 1.5px solid rgba(255,255,255,0.72);
+    backface-visibility: visible;
+  }
+
+  .mini-front {
+    width: 82px;
+    height: 98px;
+    background: linear-gradient(145deg, #b3bfbc, #8f9e9b);
+    transform: translateZ(41px);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     color: #fff;
-    font-size: 0.72rem;
-    padding: 2px 6px;
+  }
+
+  .mini-back {
+    width: 82px;
+    height: 98px;
+    background: #677572;
+    transform: rotateY(180deg) translateZ(41px);
+    border-radius: 4px;
+  }
+
+  .mini-left {
+    width: 82px;
+    height: 98px;
+    background: #778683;
+    transform: rotateY(-90deg) translateZ(41px);
+    border-radius: 4px;
+  }
+
+  .mini-right {
+    width: 82px;
+    height: 98px;
+    background: #7e8d8a;
+    transform: rotateY(90deg) translateZ(41px);
+    border-radius: 4px;
+  }
+
+  .mini-top {
+    width: 82px;
+    height: 82px;
+    background: linear-gradient(145deg, #d3dad8, #b2beba);
+    transform: rotateX(90deg) translateZ(41px);
+  }
+
+  .mini-bottom {
+    width: 82px;
+    height: 82px;
+    background: #4e5b58;
+    top: 16px;
+    transform: rotateX(-90deg) translateZ(41px);
+  }
+
+  .mini-price {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.28);
+    font-size: 0.65rem;
+    padding: 1px 5px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  .mini-q {
+    font-size: 1.7rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .mini-tag {
+    margin-top: 5px;
+    background: rgba(255,255,255,0.9);
+    color: #354f52;
+    font-size: 0.66rem;
+    padding: 1px 6px;
     border-radius: 8px;
     font-weight: bold;
   }
 
-  .blind-box .q-mark {
-    font-size: 2.5rem;
-    color: #fff;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  /* 已開盒 3D 底座卡 */
+  .mini-opened-card {
+    width: 100%;
+    height: 128px;
+    background: #fff;
+    border: 2.5px dashed #cfd4d2;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.05);
+    animation: popIn 0.35s ease;
   }
 
-  .blind-box .revealed-emoji {
-    font-size: 3rem;
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-
-  .blind-box.rare {
-    background: linear-gradient(135deg, #fff3b0, #ffccd5, #bde0fe);
-    border-color: gold;
+  .mini-opened-card.rare {
+    background: linear-gradient(135deg, #fff9db, #ffdeeb, #e3f2fd);
+    border: 2.5px solid gold;
   }
 
   /* 稀有度標籤顏色 */
@@ -202,7 +268,7 @@
     font-size: 0.7rem;
     font-weight: bold;
     color: #fff;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .r-common { background: #8d99ae; }
   .r-rare { background: #4ea8de; }
@@ -253,45 +319,18 @@
     transition: all 0.2s;
   }
 
-  .col-item.locked {
-    opacity: 0.55;
-  }
-
-  .col-item.owned {
-    background: #f7faf9;
-    border-color: #c7d6d2;
-  }
-
-  .col-item.rare-slot.owned {
-    background: linear-gradient(135deg, #fff9db, #ffdeeb);
-    border-color: gold;
-  }
-
-  .col-item .emoji {
-    font-size: 1.8rem;
-    margin: 4px 0;
-  }
-
-  .col-item .val-text {
-    color: var(--money-color);
-    font-weight: bold;
-    font-size: 0.72rem;
-  }
-
-  .col-item .qty-badge {
-    background: var(--text-dark);
-    color: #fff;
-    padding: 1px 6px;
-    border-radius: 10px;
-    font-size: 0.68rem;
-    margin-top: 2px;
-  }
+  .col-item.locked { opacity: 0.55; }
+  .col-item.owned { background: #f7faf9; border-color: #c7d6d2; }
+  .col-item.rare-slot.owned { background: linear-gradient(135deg, #fff9db, #ffdeeb); border-color: gold; }
+  .col-item .emoji { font-size: 1.8rem; margin: 4px 0; }
+  .col-item .val-text { color: var(--money-color); font-weight: bold; font-size: 0.72rem; }
+  .col-item .qty-badge { background: var(--text-dark); color: #fff; padding: 1px 6px; border-radius: 10px; font-size: 0.68rem; margin-top: 2px; }
 
   /* 彈窗 Modal */
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(20, 28, 30, 0.68);
+    background: rgba(20, 28, 30, 0.7);
     backdrop-filter: blur(5px);
     display: none;
     align-items: center;
@@ -300,15 +339,13 @@
     padding: 20px;
   }
 
-  .modal-overlay.active {
-    display: flex;
-  }
+  .modal-overlay.active { display: flex; }
 
   .modal-card {
     background: #fff;
-    padding: 28px 24px 30px;
+    padding: 26px 24px 28px;
     border-radius: 25px;
-    max-width: 440px;
+    max-width: 450px;
     width: 100%;
     text-align: center;
     position: relative;
@@ -318,8 +355,8 @@
 
   .close-modal {
     position: absolute;
-    top: 15px;
-    right: 20px;
+    top: 14px;
+    right: 18px;
     font-size: 1.5rem;
     cursor: pointer;
     color: #999;
@@ -328,11 +365,11 @@
     z-index: 20;
   }
 
-  /* 3D 舞台與立體紙盒 */
+  /* 3D 開箱舞台 */
   .scene-3d {
-    width: 280px;
-    height: 250px;
-    margin: 14px auto 8px auto;
+    width: 290px;
+    height: 245px;
+    margin: 12px auto 10px auto;
     perspective: 900px;
     display: flex;
     align-items: center;
@@ -344,18 +381,16 @@
     background: radial-gradient(circle at 50% 60%, rgba(220,214,202,0.45), rgba(220,214,202,0.08) 72%);
   }
 
-  .scene-3d:active {
-    cursor: grabbing;
-  }
+  .scene-3d:active { cursor: grabbing; }
 
   .drag-hint-pill {
     position: absolute;
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(53, 79, 82, 0.82);
+    background: rgba(53, 79, 82, 0.84);
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     padding: 4px 12px;
     border-radius: 999px;
     pointer-events: none;
@@ -364,7 +399,7 @@
 
   .box-shadow-floor {
     position: absolute;
-    bottom: 22px;
+    bottom: 20px;
     width: 156px;
     height: 36px;
     background: radial-gradient(ellipse at center, rgba(0,0,0,0.26) 0%, rgba(0,0,0,0) 70%);
@@ -417,29 +452,9 @@
     font-weight: bold;
   }
 
-  .face-left {
-    width: 130px;
-    height: 150px;
-    background: #7c8b88;
-    transform: rotateY(-90deg) translateZ(65px);
-    border-radius: 4px;
-  }
-
-  .face-right {
-    width: 130px;
-    height: 150px;
-    background: #7f8e8b;
-    transform: rotateY(90deg) translateZ(65px);
-    border-radius: 4px;
-  }
-
-  .face-bottom {
-    width: 130px;
-    height: 130px;
-    background: #52605d;
-    top: 20px;
-    transform: rotateX(-90deg) translateZ(65px);
-  }
+  .face-left { width: 130px; height: 150px; background: #7c8b88; transform: rotateY(-90deg) translateZ(65px); border-radius: 4px; }
+  .face-right { width: 130px; height: 150px; background: #7f8e8b; transform: rotateY(90deg) translateZ(65px); border-radius: 4px; }
+  .face-bottom { width: 130px; height: 130px; background: #52605d; top: 20px; transform: rotateX(-90deg) translateZ(65px); }
 
   .face-inner {
     position: absolute;
@@ -468,20 +483,20 @@
     justify-content: center;
     font-size: 1.6rem;
     color: rgba(255,255,255,0.75);
-    box-shadow: inset 0 0 18px rgba(0,0,0,0.06);
   }
 
   .face-top-lid.open {
     transform: rotateX(205deg) translateZ(65px);
   }
 
+  /* 3D 撕裂條（可拖拉） */
   .tear-strip-3d {
     position: absolute;
     top: 12px;
     left: -2px;
     width: 134px;
     height: 28px;
-    background: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.94);
     border-top: 2.5px dashed #354f52;
     border-bottom: 2.5px dashed #354f52;
     display: flex;
@@ -490,16 +505,79 @@
     font-size: 0.72rem;
     font-weight: bold;
     color: #354f52;
-    cursor: pointer;
-    z-index: 6;
-    transition: transform 0.55s ease-in, opacity 0.45s;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    cursor: ew-resize;
+    touch-action: none;
+    z-index: 8;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    transform-origin: left center;
+    transition: opacity 0.3s;
   }
 
-  .tear-strip-3d.tearing {
-    transform: translateX(140px) translateZ(40px) rotateZ(24deg) rotateY(45deg);
+  .tear-strip-3d.ripped-away {
+    transform: translate3d(150px, -24px, 45px) rotateZ(28deg) rotateY(50deg) !important;
     opacity: 0;
+    pointer-events: none;
+    transition: transform 0.45s ease-out, opacity 0.4s ease-out;
   }
+
+  /* 拖拉撕裂進度條 */
+  .tear-track-wrap {
+    margin: 6px auto 12px auto;
+    max-width: 300px;
+  }
+
+  .tear-track-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #354f52;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .tear-track {
+    position: relative;
+    height: 36px;
+    background: #eef1f0;
+    border: 2px dashed #8f9e9b;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    touch-action: none;
+  }
+
+  .tear-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, #81b29a, #2a9d8f);
+    opacity: 0.28;
+    transition: width 0.04s linear;
+  }
+
+  .tear-thumb {
+    position: relative;
+    z-index: 2;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #354f52;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: grab;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transform: translateX(0px);
+  }
+
+  .tear-thumb:active { cursor: grabbing; }
 
   .reveal-item-3d {
     position: absolute;
@@ -530,7 +608,7 @@
     gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .result-display {
@@ -561,13 +639,8 @@
     pointer-events: none;
     z-index: 200;
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .toast.error {
-    background: rgba(230, 57, 70, 0.95);
-  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.error { background: rgba(230, 57, 70, 0.95); }
 
   @keyframes popIn {
     0% { transform: scale(0.3); opacity: 0; }
@@ -576,7 +649,7 @@
 
   @media (max-width: 650px) {
     .collection-grid { grid-template-columns: repeat(4, 1fr); }
-    .display-case { gap: 12px; padding: 15px; }
+    .display-case { gap: 14px; padding: 16px; }
   }
 </style>
 </head>
@@ -592,7 +665,7 @@
     <button class="btn" id="restartBtn" onclick="resetGame()" style="display:none;">🔁 重新開始遊戲</button>
   </div>
 
-  <!-- 一中盒 6 個（不重複） -->
+  <!-- 一中盒 6 個（全 3D 不重複） -->
   <div class="display-case" id="displayCase"></div>
 
   <!-- 收藏庫與圖鑑 -->
@@ -626,15 +699,26 @@
             <div class="reveal-item-3d" id="revealItem3d">🪨</div>
             <div class="face-top-lid" id="boxLid">✦</div>
             <div class="cube-face face-front">
-              <div class="tear-strip-3d" id="tearStrip" onclick="tearOpenBox()">✂️ 撕開 ($300)</div>
+              <div class="tear-strip-3d" id="tearStrip3d">✂️ 拖拉撕開</div>
               <div style="font-size: 3.1rem; margin-top: 28px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.18));">🪨</div>
             </div>
           </div>
         </div>
 
+        <!-- 拖拉撕開滑軌 -->
+        <div class="tear-track-wrap">
+          <div class="tear-track-label">
+            <span>按住向右拖拉撕開封條 ($300)</span>
+            <span id="tearPercent">0%</span>
+          </div>
+          <div class="tear-track" id="tearTrack">
+            <div class="tear-fill" id="tearFill"></div>
+            <div class="tear-thumb" id="tearThumb">✂️ 拖拉 →</div>
+          </div>
+        </div>
+
         <div class="modal-actions">
           <button class="btn btn-secondary" onclick="resetCubeAngle()">🧭 恢復正面</button>
-          <button class="btn" id="confirmOpenBtn" onclick="tearOpenBox()">✂️ 付 $300 撕開</button>
         </div>
       </div>
 
@@ -661,7 +745,6 @@
   const BOX_COST = 300;
   const INITIAL_MONEY = 3000;
 
-  // 聲音材質/重量檔位定義
   const SOUND_PROFILES = {
     porous_light:   { baseFreq: 420,  decay: 0.08, hits: 2, gap: 80,  type: 'triangle', noiseVol: 0.14, filterFreq: 2600 },
     smooth_medium:  { baseFreq: 290,  decay: 0.12, hits: 1, gap: 110, type: 'sine',     noiseVol: 0.04, filterFreq: 900  },
@@ -670,43 +753,14 @@
     prismatic_rare: { baseFreq: 980,  decay: 0.28, hits: 3, gap: 75,  type: 'triangle', noiseVol: 0.08, filterFreq: 3500 }
   };
 
-  // 7 款可愛石頭
   const MODELS = [
-    {
-      id: 0, name: "浮石團子", emoji: "🫧", rarity: "一般", rClass: "r-common", price: 100, rare: false,
-      material: "porous_light", massFactor: 1.35,
-      desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。"
-    },
-    {
-      id: 1, name: "河卵石圓圓", emoji: "🪨", rarity: "稀有", rClass: "r-rare", price: 200, rare: false,
-      material: "smooth_medium", massFactor: 1.0,
-      desc: "被溪水打磨得滑溜溜的卵石，手感非常討喜。"
-    },
-    {
-      id: 2, name: "海玻璃豆", emoji: "🩵", rarity: "稀有", rClass: "r-rare", price: 200, rare: false,
-      material: "smooth_medium", massFactor: 1.05,
-      desc: "帶著淡淡海藍光澤的磨砂玻璃石。"
-    },
-    {
-      id: 3, name: "黑曜石塊", emoji: "🖤", rarity: "史詩", rClass: "r-epic", price: 250, rare: false,
-      material: "dense_heavy", massFactor: 0.55,
-      desc: "高密度火山玻璃，沉甸甸的很有份量感。"
-    },
-    {
-      id: 4, name: "花崗岩磚", emoji: "🧱", rarity: "史詩", rClass: "r-epic", price: 250, rare: false,
-      material: "dense_heavy", massFactor: 0.5,
-      desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。"
-    },
-    {
-      id: 5, name: "紫晶簇寶", emoji: "🔮", rarity: "傳說", rClass: "r-legend", price: 500, rare: false,
-      material: "crystal_bright", massFactor: 1.15,
-      desc: "晶面分明的紫水晶簇，晃動時會發出清脆共鳴。"
-    },
-    {
-      id: 6, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,
-      material: "prismatic_rare", massFactor: 1.25,
-      desc: "6 個中盒才有機會遇見 1 顆的彩虹蛋白石，價值 $2000！"
-    }
+    { id: 0, name: "浮石團子", emoji: "🫧", rarity: "一般", rClass: "r-common", price: 100, rare: false, material: "porous_light", massFactor: 1.35, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
+    { id: 1, name: "河卵石圓圓", emoji: "🪨", rarity: "稀有", rClass: "r-rare", price: 200, rare: false, material: "smooth_medium", massFactor: 1.0, desc: "被溪水打磨得滑溜溜的卵石，手感非常討喜。" },
+    { id: 2, name: "海玻璃豆", emoji: "🩵", rarity: "稀有", rClass: "r-rare", price: 200, rare: false, material: "smooth_medium", massFactor: 1.05, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
+    { id: 3, name: "黑曜石塊", emoji: "🖤", rarity: "史詩", rClass: "r-epic", price: 250, rare: false, material: "dense_heavy", massFactor: 0.55, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
+    { id: 4, name: "花崗岩磚", emoji: "🧱", rarity: "史詩", rClass: "r-epic", price: 250, rare: false, material: "dense_heavy", massFactor: 0.5, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
+    { id: 5, name: "紫晶簇寶", emoji: "🔮", rarity: "傳說", rClass: "r-legend", price: 500, rare: false, material: "crystal_bright", massFactor: 1.15, desc: "晶面分明的紫水晶簇，晃動時會發出清脆共鳴。" },
+    { id: 6, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true, material: "prismatic_rare", massFactor: 1.25, desc: "6 個中盒才有機會遇見 1 顆的彩虹蛋白石，價值 $2000！" }
   ];
 
   let money = INITIAL_MONEY;
@@ -716,10 +770,11 @@
   let caseNumber = 1;
   let selectedIndex = null;
   let isTearing = false;
+  let hasPaidForCurrentBox = false;
   let waitingDecision = false;
 
   // 3D 拖動與甩動狀態
-  let isDragging = false;
+  let isDraggingCube = false;
   let lastPointerX = 0;
   let lastPointerY = 0;
   let lastMoveTime = 0;
@@ -730,6 +785,12 @@
   let lastSoundTime = 0;
   let lastDirX = 0;
   let lastDirY = 0;
+
+  // 拖拉撕開狀態
+  let isDraggingTear = false;
+  let tearStartX = 0;
+  let tearProgress = 0; // 0 ~ 1
+  let lastTearSoundTime = 0;
 
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
@@ -790,8 +851,8 @@
     }
   }
 
-  function playTearSound() {
-    playNoiseBurst(0.32, 1800, 0.16);
+  function playTearSound(vol = 0.14) {
+    playNoiseBurst(0.14, 2100, vol);
   }
 
   function showToast(msg, isError = false) {
@@ -825,7 +886,7 @@
     scene.addEventListener('pointerdown', (e) => {
       if (isTearing || waitingDecision) return;
       if (e.target.closest('.tear-strip-3d')) return;
-      isDragging = true;
+      isDraggingCube = true;
       scene.setPointerCapture(e.pointerId);
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
@@ -834,21 +895,18 @@
     });
 
     scene.addEventListener('pointermove', (e) => {
-      if (!isDragging || isTearing || waitingDecision || selectedIndex === null) return;
+      if (!isDraggingCube || isTearing || waitingDecision || selectedIndex === null) return;
       const now = performance.now();
       const dt = Math.max(1, now - lastMoveTime);
       const dx = e.clientX - lastPointerX;
       const dy = e.clientY - lastPointerY;
 
       const model = MODELS[currentCase[selectedIndex].modelId];
-
-      // 1. 轉動觀察盒子（重石頭轉動感較沉穩）
       const turnScale = 0.52 * (0.75 + model.massFactor * 0.25);
       rotY += dx * turnScale;
       rotX = Math.max(-75, Math.min(75, rotX - dy * turnScale));
 
-      // 2. 計算甩動速度與方向反轉，製造材質聲音
-      const speed = Math.hypot(dx, dy) / dt; // px/ms
+      const speed = Math.hypot(dx, dy) / dt;
       const dirX = Math.sign(dx);
       const dirY = Math.sign(dy);
       const reversed = (dirX !== 0 && dirX !== lastDirX) || (dirY !== 0 && dirY !== lastDirY);
@@ -858,7 +916,6 @@
         playMaterialShakeSound(model.material, intensity);
         lastSoundTime = now;
 
-        // 依重量給予短暫位移回饋
         rattleOffsetX = Math.max(-18, Math.min(18, dx * 0.65 * model.massFactor));
         rattleOffsetY = Math.max(-18, Math.min(18, dy * 0.65 * model.massFactor));
         applyCubeTransform();
@@ -880,8 +937,8 @@
     });
 
     const stopDrag = (e) => {
-      if (!isDragging) return;
-      isDragging = false;
+      if (!isDraggingCube) return;
+      isDraggingCube = false;
       rattleOffsetX = 0;
       rattleOffsetY = 0;
       if (!isTearing) applyCubeTransform();
@@ -890,6 +947,123 @@
 
     scene.addEventListener('pointerup', stopDrag);
     scene.addEventListener('pointercancel', stopDrag);
+  }
+
+  function updateTearVisual(progress) {
+    tearProgress = Math.max(0, Math.min(1, progress));
+    const pct = Math.round(tearProgress * 100);
+    document.getElementById('tearPercent').textContent = `${pct}%`;
+    document.getElementById('tearFill').style.width = `${pct}%`;
+
+    const track = document.getElementById('tearTrack');
+    const thumb = document.getElementById('tearThumb');
+    const maxShift = Math.max(0, track.clientWidth - thumb.clientWidth - 6);
+    thumb.style.transform = `translateX(${tearProgress * maxShift}px)`;
+
+    const strip3d = document.getElementById('tearStrip3d');
+    if (!strip3d.classList.contains('ripped-away')) {
+      strip3d.style.transform = `translate3d(${tearProgress * 95}px, ${-tearProgress * 16}px, ${tearProgress * 28}px) rotateZ(${tearProgress * 16}deg)`;
+      strip3d.style.opacity = String(1 - tearProgress * 0.65);
+    }
+  }
+
+  function initTearDrag() {
+    const track = document.getElementById('tearTrack');
+    const strip3d = document.getElementById('tearStrip3d');
+
+    const beginTear = (e) => {
+      if (isTearing || waitingDecision || selectedIndex === null) return;
+      if (money < BOX_COST && !hasPaidForCurrentBox) {
+        showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
+        return;
+      }
+      isDraggingTear = true;
+      tearStartX = e.clientX - tearProgress * (track.clientWidth - 88);
+      track.setPointerCapture(e.pointerId);
+    };
+
+    track.addEventListener('pointerdown', beginTear);
+    strip3d.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      beginTear(e);
+    });
+
+    track.addEventListener('pointermove', (e) => {
+      if (!isDraggingTear || isTearing) return;
+      const maxRange = Math.max(1, track.clientWidth - 88);
+      const nextProgress = (e.clientX - tearStartX) / maxRange;
+      updateTearVisual(nextProgress);
+
+      const now = performance.now();
+      if (now - lastTearSoundTime > 90) {
+        playTearSound(0.08);
+        lastTearSoundTime = now;
+      }
+
+      if (tearProgress >= 0.96) {
+        isDraggingTear = false;
+        completeTearOpen();
+      }
+    });
+
+    const endTear = (e) => {
+      if (!isDraggingTear) return;
+      isDraggingTear = false;
+      try { track.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (!isTearing && tearProgress < 0.96) {
+        updateTearVisual(0);
+      }
+    };
+
+    track.addEventListener('pointerup', endTear);
+    track.addEventListener('pointercancel', endTear);
+  }
+
+  function completeTearOpen() {
+    if (isTearing || selectedIndex === null) return;
+    if (!hasPaidForCurrentBox) {
+      if (money < BOX_COST) {
+        showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
+        updateTearVisual(0);
+        return;
+      }
+      money -= BOX_COST;
+      hasPaidForCurrentBox = true;
+      updateMoneyUI();
+    }
+
+    isTearing = true;
+    isDraggingCube = false;
+    updateTearVisual(1);
+
+    const cube = document.getElementById('cubeWrapper');
+    const strip3d = document.getElementById('tearStrip3d');
+    const lid = document.getElementById('boxLid');
+    const reveal3d = document.getElementById('revealItem3d');
+
+    cube.classList.add('opening-transition');
+    rotX = -24;
+    rotY = 14;
+    rattleOffsetX = 0;
+    rattleOffsetY = 20;
+    applyCubeTransform();
+
+    playTearSound(0.18);
+    strip3d.classList.add('ripped-away');
+
+    setTimeout(() => {
+      lid.classList.add('open');
+      playTone(523.25, 'sine', 0.2, 0.14);
+      setTimeout(() => playTone(659.25, 'sine', 0.25, 0.14), 100);
+    }, 340);
+
+    setTimeout(() => {
+      reveal3d.classList.add('popped');
+    }, 600);
+
+    setTimeout(() => {
+      revealResult();
+    }, 1460);
   }
 
   function initInventory() {
@@ -956,26 +1130,37 @@
     container.innerHTML = '';
 
     currentCase.forEach((box, index) => {
-      const el = document.createElement('div');
       const model = MODELS[box.modelId];
-      el.className = 'blind-box' + (box.opened ? ' opened' : '') + (box.opened && model.rare ? ' rare' : '');
+      const scene = document.createElement('div');
+      scene.className = 'mini-scene' + (box.opened ? ' opened' : '');
 
       if (box.opened) {
-        el.innerHTML = `
-          <div class="revealed-emoji">${model.emoji}</div>
-          <span class="rarity-pill ${model.rClass}">${model.rarity}</span>
-          <div class="box-label">$${model.price}</div>
+        scene.innerHTML = `
+          <div class="mini-opened-card ${model.rare ? 'rare' : ''}">
+            <div style="font-size:2.5rem;">${model.emoji}</div>
+            <span class="rarity-pill ${model.rClass}">${model.rarity}</span>
+            <div class="mini-tag">$${model.price}</div>
+          </div>
         `;
       } else {
-        el.innerHTML = `
-          <div class="price-tag">$${BOX_COST}</div>
-          <div class="q-mark">?</div>
-          <div class="box-label">石頭盒 #${index + 1}</div>
+        scene.innerHTML = `
+          <div class="mini-cube">
+            <div class="mini-face mini-back"></div>
+            <div class="mini-face mini-left"></div>
+            <div class="mini-face mini-right"></div>
+            <div class="mini-face mini-top"></div>
+            <div class="mini-face mini-bottom"></div>
+            <div class="mini-face mini-front">
+              <div class="mini-price">$${BOX_COST}</div>
+              <div class="mini-q">?</div>
+              <div class="mini-tag">3D 盒 #${index + 1}</div>
+            </div>
+          </div>
         `;
-        el.onclick = () => openModal(index);
+        scene.onclick = () => openModal(index);
       }
 
-      container.appendChild(el);
+      container.appendChild(scene);
     });
   }
 
@@ -1019,8 +1204,10 @@
   function openModal(index) {
     selectedIndex = index;
     isTearing = false;
+    hasPaidForCurrentBox = false;
     waitingDecision = false;
-    isDragging = false;
+    isDraggingCube = false;
+    isDraggingTear = false;
 
     const model = MODELS[currentCase[index].modelId];
 
@@ -1037,16 +1224,18 @@
     cube.classList.remove('opening-transition');
     applyCubeTransform();
 
-    document.getElementById('tearStrip').classList.remove('tearing');
+    const strip3d = document.getElementById('tearStrip3d');
+    strip3d.classList.remove('ripped-away');
+    strip3d.style.transform = '';
+    strip3d.style.opacity = '1';
+
+    updateTearVisual(0);
     document.getElementById('boxLid').classList.remove('open');
 
     const reveal3d = document.getElementById('revealItem3d');
     reveal3d.textContent = model.emoji;
     reveal3d.classList.remove('popped', 'rare-glow');
     if (model.rare) reveal3d.classList.add('rare-glow');
-
-    const canAfford = money >= BOX_COST;
-    document.getElementById('confirmOpenBtn').disabled = !canAfford;
 
     document.getElementById('modal').classList.add('active');
   }
@@ -1055,48 +1244,6 @@
     if (waitingDecision) return;
     document.getElementById('modal').classList.remove('active');
     selectedIndex = null;
-  }
-
-  function tearOpenBox() {
-    if (selectedIndex === null || isTearing) return;
-    if (money < BOX_COST) {
-      showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
-      return;
-    }
-
-    money -= BOX_COST;
-    updateMoneyUI();
-    isTearing = true;
-    isDragging = false;
-
-    const cube = document.getElementById('cubeWrapper');
-    const strip = document.getElementById('tearStrip');
-    const lid = document.getElementById('boxLid');
-    const reveal3d = document.getElementById('revealItem3d');
-
-    cube.classList.add('opening-transition');
-    rotX = -24;
-    rotY = 14;
-    rattleOffsetX = 0;
-    rattleOffsetY = 20;
-    applyCubeTransform();
-
-    playTearSound();
-    strip.classList.add('tearing');
-
-    setTimeout(() => {
-      lid.classList.add('open');
-      playTone(523.25, 'sine', 0.2, 0.14);
-      setTimeout(() => playTone(659.25, 'sine', 0.25, 0.14), 100);
-    }, 380);
-
-    setTimeout(() => {
-      reveal3d.classList.add('popped');
-    }, 620);
-
-    setTimeout(() => {
-      revealResult();
-    }, 1500);
   }
 
   function revealResult() {
@@ -1153,6 +1300,7 @@
   }
 
   initDrag3D();
+  initTearDrag();
   initInventory();
   generateCase();
   updateMoneyUI();
