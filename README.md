@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>可愛石頭開盲盒 - 30款獨立音效全3D最終版</title>
+<title>可愛石頭開盲盒 - 警衛偷搖全3D最終版</title>
 <style>
   :root {
     --bg-color: #f4f3ef;
@@ -31,7 +31,7 @@
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 18px 20px 28px;
   }
 
   h1 {
@@ -41,6 +41,88 @@
     text-shadow: 1px 1px 0px #fff;
   }
 
+  /* 主頁警衛列 */
+  .guard-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    padding: 10px 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    border: 3px solid #52796f;
+    margin-bottom: 14px;
+    max-width: 600px;
+    width: 100%;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .guard-banner.warning {
+    border-color: #e9c46a;
+    background: #fffdf4;
+  }
+
+  .guard-banner.facing {
+    border-color: #e63946;
+    background: #fff2f2;
+  }
+
+  .guard-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #354f52;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
+  }
+
+  .guard-banner.warning .guard-avatar {
+    background: #c98a1e;
+    transform: rotateY(90deg) scale(1.05);
+  }
+
+  .guard-banner.facing .guard-avatar {
+    background: #d62828;
+    transform: rotateY(180deg) scale(1.1);
+  }
+
+  .guard-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .guard-status-title {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #2b9348;
+  }
+
+  .guard-banner.warning .guard-status-title { color: #b67600; }
+  .guard-banner.facing .guard-status-title { color: #d62828; }
+
+  .guard-meter {
+    margin-top: 6px;
+    height: 8px;
+    background: #e6ecea;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .guard-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #2b9348;
+    transition: width 0.12s linear, background 0.25s;
+  }
+
+  .guard-banner.warning .guard-meter-fill { background: #e9c46a; }
+  .guard-banner.facing .guard-meter-fill { background: #e63946; }
+
   .stats-bar {
     display: flex;
     gap: 12px;
@@ -48,7 +130,7 @@
     padding: 12px 22px;
     border-radius: 50px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     font-weight: bold;
     font-size: 0.95rem;
     flex-wrap: wrap;
@@ -274,7 +356,7 @@
   .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(20, 28, 30, 0.7);
+    background: rgba(20, 28, 30, 0.72);
     backdrop-filter: blur(5px);
     display: none;
     align-items: center;
@@ -286,7 +368,7 @@
 
   .modal-card {
     background: #fff;
-    padding: 26px 24px 28px;
+    padding: 22px 24px 26px;
     border-radius: 25px;
     max-width: 450px;
     width: 100%;
@@ -295,6 +377,21 @@
     box-shadow: 0 25px 60px rgba(0,0,0,0.35);
     overflow: hidden;
   }
+
+  .modal-guard-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #e9f5f3;
+    color: #2b9348;
+    margin-bottom: 6px;
+  }
+  .modal-guard-tag.warning { background: #fff3cd; color: #9c6500; }
+  .modal-guard-tag.facing { background: #ffe3e3; color: #c92a2a; }
 
   .close-modal {
     position: absolute;
@@ -310,8 +407,8 @@
 
   .scene-3d {
     width: 290px;
-    height: 245px;
-    margin: 12px auto 10px auto;
+    height: 235px;
+    margin: 10px auto 10px auto;
     perspective: 900px;
     display: flex;
     align-items: center;
@@ -332,7 +429,7 @@
     transform: translateX(-50%);
     background: rgba(53, 79, 82, 0.84);
     color: #fff;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     padding: 4px 12px;
     border-radius: 999px;
     pointer-events: none;
@@ -551,7 +648,7 @@
     z-index: 200;
   }
   .toast.show { opacity: 1; transform: translateY(0); }
-  .toast.error { background: rgba(230, 57, 70, 0.95); }
+  .toast.error { background: rgba(214, 40, 40, 0.96); }
 
   @keyframes popIn {
     0% { transform: scale(0.3); opacity: 0; }
@@ -570,6 +667,17 @@
 <body>
 
   <h1>🪨 可愛石頭開盲盒</h1>
+
+  <!-- 主頁警衛巡邏列 -->
+  <div class="guard-banner" id="guardBanner">
+    <div class="guard-avatar" id="guardAvatar">🧥</div>
+    <div class="guard-info">
+      <div class="guard-status-title" id="guardTitle">警衛背對中 — 可以偷搖盒子！</div>
+      <div class="guard-meter">
+        <div class="guard-meter-fill" id="guardMeterFill"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="stats-bar">
     <span class="money-badge">💰 資金：$<span id="moneyDisplay">3000</span></span>
@@ -605,11 +713,12 @@
   <div class="modal-overlay" id="modal">
     <div class="modal-card">
       <button class="close-modal" id="closeModalBtn" onclick="closeModal()">&times;</button>
+      <div class="modal-guard-tag" id="modalGuardTag">🟢 警衛背對中 · 可偷搖</div>
       <h2 id="modalTitle" style="margin: 0 0 4px 0; color: #354f52;">石頭盒 #1</h2>
 
       <div id="preOpenView">
         <div class="scene-3d" id="scene3d">
-          <div class="drag-hint-pill">拖動轉動觀察 · 快速甩動聽獨立石聲</div>
+          <div class="drag-hint-pill">警衛背對時拖動甩動 · 面對時搖晃會被抓包強制買下！</div>
           <div class="box-shadow-floor"></div>
           <div class="cube-wrapper" id="cubeWrapper">
             <div class="cube-face face-back">STONE BOX</div>
@@ -664,15 +773,7 @@
   const BOX_COST = 300;
   const INITIAL_MONEY = 3000;
 
-  // 30 款石頭：
-  // 一般 (7款, $100~$160, 價差10)
-  // 稀有 (8款, $170~$240, 價差10)
-  // 史詩 (7款, $250~$370, 價差20)
-  // 傳說 (5款, $500~$700, 價差50)
-  // 隱藏款 (3款, $1500~$2500, 價差500)
-  // 每款皆配置獨立音效參數（音高、波形、泛音比、敲擊次數、間隔、濾波與雜訊）
   const MODELS = [
-    // === 一般 (7款, $100 ~ $160, 價差 10) ===
     { id: 0,  name: "浮石團子",   emoji: "🫧", rarity: "一般",   rClass: "r-common", price: 100,  rare: false, massFactor: 1.35, sound: { freq: 360,  ratio: 1.25, type: "triangle", hits: 2, gap: 68,  decay: 0.07, filter: 2200, noise: 0.12 }, desc: "充滿氣孔的火山浮石，輕巧得像一團棉花。" },
     { id: 1,  name: "砂岩小餅",   emoji: "🥠", rarity: "一般",   rClass: "r-common", price: 110,  rare: false, massFactor: 1.25, sound: { freq: 395,  ratio: 1.42, type: "sawtooth", hits: 3, gap: 55,  decay: 0.06, filter: 2900, noise: 0.16 }, desc: "表面帶著細緻顆粒感的溫暖砂岩。" },
     { id: 2,  name: "石灰岩塊",   emoji: "🤍", rarity: "一般",   rClass: "r-common", price: 120,  rare: false, massFactor: 1.20, sound: { freq: 435,  ratio: 1.18, type: "sine",     hits: 2, gap: 82,  decay: 0.09, filter: 1850, noise: 0.09 }, desc: "淡白素雅的沉積岩，常見卻耐看。" },
@@ -681,7 +782,6 @@
     { id: 5,  name: "礁石珊瑚",   emoji: "🪸", rarity: "一般",   rClass: "r-common", price: 150,  rare: false, massFactor: 1.28, sound: { freq: 475,  ratio: 1.54, type: "triangle", hits: 4, gap: 60,  decay: 0.07, filter: 2650, noise: 0.18 }, desc: "帶著海風氣息的多孔珊瑚礁石。" },
     { id: 6,  name: "白雲石粒",   emoji: "☁️", rarity: "一般",   rClass: "r-common", price: 160,  rare: false, massFactor: 1.22, sound: { freq: 590,  ratio: 1.36, type: "sine",     hits: 2, gap: 74,  decay: 0.08, filter: 2450, noise: 0.07 }, desc: "像小雲朵一樣輕軟白淨的礦石。" },
 
-    // === 稀有 (8款, $170 ~ $240, 價差 10) ===
     { id: 7,  name: "河卵石圓圓", emoji: "🪨", rarity: "稀有",   rClass: "r-rare",   price: 170,  rare: false, massFactor: 1.00, sound: { freq: 260,  ratio: 1.48, type: "sine",     hits: 1, gap: 110, decay: 0.13, filter: 920,  noise: 0.04 }, desc: "被溪水打磨得滑溜溜的卵石，手感極佳。" },
     { id: 8,  name: "海玻璃豆",   emoji: "🩵", rarity: "稀有",   rClass: "r-rare",   price: 180,  rare: false, massFactor: 1.05, sound: { freq: 760,  ratio: 1.82, type: "sine",     hits: 2, gap: 85,  decay: 0.14, filter: 3200, noise: 0.03 }, desc: "帶著淡淡海藍光澤的磨砂玻璃石。" },
     { id: 9,  name: "青玉鵝卵",   emoji: "🟢", rarity: "稀有",   rClass: "r-rare",   price: 190,  rare: false, massFactor: 0.98, sound: { freq: 330,  ratio: 1.62, type: "triangle", hits: 2, gap: 96,  decay: 0.12, filter: 1380, noise: 0.05 }, desc: "透著柔和綠意的溪谷青玉石。" },
@@ -691,7 +791,6 @@
     { id: 13, name: "月長霧石",   emoji: "🌙", rarity: "稀有",   rClass: "r-rare",   price: 230,  rare: false, massFactor: 1.04, sound: { freq: 830,  ratio: 1.44, type: "sine",     hits: 1, gap: 125, decay: 0.19, filter: 3500, noise: 0.02 }, desc: "表面泛著朦朧月光的溫潤圓石。" },
     { id: 14, name: "青金藍丸",   emoji: "🔵", rarity: "稀有",   rClass: "r-rare",   price: 240,  rare: false, massFactor: 0.95, sound: { freq: 375,  ratio: 1.90, type: "triangle", hits: 3, gap: 78,  decay: 0.11, filter: 1620, noise: 0.05 }, desc: "深藍底色點綴細碎金砂的優雅寶石。" },
 
-    // === 史詩 (7款, $250 ~ $370, 價差 20) ===
     { id: 15, name: "黑曜石塊",   emoji: "🖤", rarity: "史詩",   rClass: "r-epic",   price: 250,  rare: false, massFactor: 0.55, sound: { freq: 112,  ratio: 1.45, type: "sine",     hits: 1, gap: 140, decay: 0.18, filter: 360,  noise: 0.03 }, desc: "高密度火山玻璃，沉甸甸的很有份量感。" },
     { id: 16, name: "花崗岩磚",   emoji: "🧱", rarity: "史詩",   rClass: "r-epic",   price: 270,  rare: false, massFactor: 0.50, sound: { freq: 138,  ratio: 1.58, type: "triangle", hits: 2, gap: 150, decay: 0.16, filter: 480,  noise: 0.05 }, desc: "斑點紋理紮實的花崗岩，敲起來非常穩重。" },
     { id: 17, name: "玄武岩柱",   emoji: "⬛", rarity: "史詩",   rClass: "r-epic",   price: 290,  rare: false, massFactor: 0.52, sound: { freq: 162,  ratio: 1.32, type: "sine",     hits: 1, gap: 130, decay: 0.21, filter: 540,  noise: 0.02 }, desc: "深沉堅硬的六角柱狀玄武岩。" },
@@ -700,14 +799,12 @@
     { id: 20, name: "孔雀石塊",   emoji: "🦚", rarity: "史詩",   rClass: "r-epic",   price: 350,  rare: false, massFactor: 0.54, sound: { freq: 252,  ratio: 1.88, type: "triangle", hits: 3, gap: 98,  decay: 0.15, filter: 1150, noise: 0.04 }, desc: "層層綠紋交織的密實孔雀石。" },
     { id: 21, name: "黃鐵礦方",   emoji: "🪙", rarity: "史詩",   rClass: "r-epic",   price: 370,  rare: false, massFactor: 0.48, sound: { freq: 285,  ratio: 2.42, type: "sawtooth", hits: 2, gap: 92,  decay: 0.16, filter: 1680, noise: 0.02 }, desc: "像天然金屬積木一樣閃亮的愚人金礦。" },
 
-    // === 傳說 (5款, $500 ~ $700, 價差 50) ===
     { id: 22, name: "紫晶簇寶",   emoji: "🔮", rarity: "傳說",   rClass: "r-legend", price: 500,  rare: false, massFactor: 1.15, sound: { freq: 1180, ratio: 1.61, type: "sine",     hits: 3, gap: 72,  decay: 0.22, filter: 4200, noise: 0.02 }, desc: "晶面分明的紫水晶簇，晃動時清脆共鳴。" },
     { id: 23, name: "祖母綠柱",   emoji: "💚", rarity: "傳說",   rClass: "r-legend", price: 550,  rare: false, massFactor: 1.12, sound: { freq: 1320, ratio: 1.50, type: "triangle", hits: 3, gap: 84,  decay: 0.25, filter: 4600, noise: 0.02 }, desc: "翠綠清澈的高貴六方晶柱。" },
     { id: 24, name: "紅寶石心",   emoji: "❤️", rarity: "傳說",   rClass: "r-legend", price: 600,  rare: false, massFactor: 1.10, sound: { freq: 1490, ratio: 1.75, type: "sine",     hits: 4, gap: 64,  decay: 0.20, filter: 5000, noise: 0.03 }, desc: "如火焰般濃郁飽滿的紅寶石原晶。" },
     { id: 25, name: "藍寶石星",   emoji: "💙", rarity: "傳說",   rClass: "r-legend", price: 650,  rare: false, massFactor: 1.14, sound: { freq: 1680, ratio: 1.33, type: "sine",     hits: 2, gap: 96,  decay: 0.30, filter: 5400, noise: 0.01 }, desc: "折射出夜空星輝的皇家藍晶體。" },
     { id: 26, name: "金髮晶球",   emoji: "✨", rarity: "傳說",   rClass: "r-legend", price: 700,  rare: false, massFactor: 1.18, sound: { freq: 1860, ratio: 2.00, type: "triangle", hits: 4, gap: 58,  decay: 0.19, filter: 5800, noise: 0.04 }, desc: "晶體內包覆著細密金絲的稀有水晶球。" },
 
-    // === 隱藏款 (3款, $1500 ~ $2500, 價差 500) ===
     { id: 27, name: "極光蛋白石", emoji: "💎", rarity: "隱藏款", rClass: "r-hidden", price: 1500, rare: true,  massFactor: 1.25, sound: { freq: 920,  ratio: 1.50, type: "triangle", hits: 4, gap: 76,  decay: 0.32, filter: 4500, noise: 0.06, chord: [1.25, 1.5] }, desc: "6 中盒才有機會遇見的彩虹蛋白石，價值 $1500！" },
     { id: 28, name: "銀河隕石核", emoji: "🌌", rarity: "隱藏款", rClass: "r-hidden", price: 2000, rare: true,  massFactor: 1.28, sound: { freq: 680,  ratio: 1.41, type: "sine",     hits: 3, gap: 92,  decay: 0.38, filter: 3800, noise: 0.09, chord: [0.75, 1.66] }, desc: "來自深空、隱約閃爍星塵流光的夢幻隕石，價值 $2000！" },
     { id: 29, name: "七彩聖鑽王", emoji: "👑", rarity: "隱藏款", rClass: "r-hidden", price: 2500, rare: true,  massFactor: 1.30, sound: { freq: 1240, ratio: 1.61, type: "triangle", hits: 5, gap: 62,  decay: 0.35, filter: 6000, noise: 0.05, chord: [1.25, 1.5, 2.0] }, desc: "擁有完美折射與彩虹火彩的傳奇隱藏石皇，價值 $2500！" }
@@ -726,6 +823,12 @@
   let isTearing = false;
   let hasPaidForCurrentBox = false;
   let waitingDecision = false;
+
+  // 警衛狀態：'back' | 'warning' | 'facing'
+  let guardState = 'back';
+  let guardTimer = 0;
+  let guardDuration = 4200;
+  let caughtTriggered = false;
 
   // 3D 拖動與甩動狀態
   let isDraggingCube = false;
@@ -787,7 +890,11 @@
     noise.start();
   }
 
-  // 每一款石頭皆有獨立且不重複的合成音效
+  function playAlarmSound() {
+    playTone(740, 'sawtooth', 0.18, 0.14);
+    setTimeout(() => playTone(520, 'sawtooth', 0.24, 0.14), 160);
+  }
+
   function playModelUniqueSound(model, intensity = 1) {
     const s = model.sound;
     const clampedVol = Math.min(0.22, 0.095 * intensity);
@@ -799,13 +906,11 @@
         const f2 = f1 * s.ratio;
         playTone(f1, s.type, s.decay, clampedVol);
         playTone(f2, 'sine', s.decay * 0.85, clampedVol * 0.55);
-
         if (s.chord) {
           s.chord.forEach((mult, idx) => {
             playTone(f1 * mult, 'triangle', s.decay * 1.15, clampedVol * (0.45 / (idx + 1)));
           });
         }
-
         if (s.noise > 0) {
           playNoiseBurst(s.decay * 0.65, s.filter, s.noise * Math.min(1.4, intensity));
         }
@@ -822,7 +927,87 @@
     toast.textContent = msg;
     toast.className = 'toast show' + (isError ? ' error' : '');
     clearTimeout(toast._timer);
-    toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+
+  // 警衛循環系統
+  function setGuardState(nextState) {
+    guardState = nextState;
+    guardTimer = 0;
+
+    const banner = document.getElementById('guardBanner');
+    const avatar = document.getElementById('guardAvatar');
+    const title = document.getElementById('guardTitle');
+    const modalTag = document.getElementById('modalGuardTag');
+
+    banner.classList.remove('warning', 'facing');
+    modalTag.classList.remove('warning', 'facing');
+
+    if (nextState === 'back') {
+      guardDuration = 3800 + Math.random() * 2400;
+      avatar.textContent = '🧥';
+      title.textContent = '警衛背對中 — 可以偷搖盒子！';
+      modalTag.textContent = '🟢 警衛背對中 · 可偷搖';
+    } else if (nextState === 'warning') {
+      guardDuration = 1200;
+      banner.classList.add('warning');
+      modalTag.classList.add('warning');
+      avatar.textContent = '👀';
+      title.textContent = '警衛準備轉頭了！快停手！';
+      modalTag.textContent = '🟡 警衛轉頭中 · 準備停手';
+    } else {
+      guardDuration = 2200 + Math.random() * 1300;
+      banner.classList.add('facing');
+      modalTag.classList.add('facing');
+      avatar.textContent = '🚨';
+      title.textContent = '警衛面對你！搖晃會被抓包強制買下！';
+      modalTag.textContent = '🔴 警衛面對你 · 禁止搖晃';
+    }
+  }
+
+  function startGuardLoop() {
+    setGuardState('back');
+    let lastTick = performance.now();
+    setInterval(() => {
+      const now = performance.now();
+      const dt = now - lastTick;
+      lastTick = now;
+
+      guardTimer += dt;
+      const ratio = Math.min(1, guardTimer / guardDuration);
+      document.getElementById('guardMeterFill').style.width = `${Math.round(ratio * 100)}%`;
+
+      if (guardTimer >= guardDuration) {
+        if (guardState === 'back') setGuardState('warning');
+        else if (guardState === 'warning') setGuardState('facing');
+        else setGuardState('back');
+      }
+    }, 80);
+  }
+
+  function forceBuyWhenCaught() {
+    if (caughtTriggered || isTearing || waitingDecision || selectedIndex === null) return;
+    caughtTriggered = true;
+    isDraggingCube = false;
+
+    playAlarmSound();
+
+    if (money < BOX_COST && !hasPaidForCurrentBox) {
+      showToast('被警衛抓包！但你資金不足 $300，無法強制買下！', true);
+      waitingDecision = false;
+      closeModal();
+      checkBankrupt();
+      return;
+    }
+
+    if (!hasPaidForCurrentBox) {
+      money -= BOX_COST;
+      hasPaidForCurrentBox = true;
+      updateMoneyUI();
+    }
+
+    showToast('🚨 被警衛發現偷搖！強制買下 $300！', true);
+    completeTearOpen();
   }
 
   function applyCubeTransform() {
@@ -846,7 +1031,7 @@
     const scene = document.getElementById('scene3d');
 
     scene.addEventListener('pointerdown', (e) => {
-      if (isTearing || waitingDecision) return;
+      if (isTearing || waitingDecision || caughtTriggered) return;
       if (e.target.closest('.tear-strip-3d')) return;
       isDraggingCube = true;
       scene.setPointerCapture(e.pointerId);
@@ -857,7 +1042,7 @@
     });
 
     scene.addEventListener('pointermove', (e) => {
-      if (!isDraggingCube || isTearing || waitingDecision || selectedIndex === null) return;
+      if (!isDraggingCube || isTearing || waitingDecision || caughtTriggered || selectedIndex === null) return;
       const now = performance.now();
       const dt = Math.max(1, now - lastMoveTime);
       const dx = e.clientX - lastPointerX;
@@ -874,6 +1059,12 @@
       const reversed = (dirX !== 0 && dirX !== lastDirX) || (dirY !== 0 && dirY !== lastDirY);
 
       if (speed > 0.65 && (reversed || now - lastSoundTime > 160)) {
+        // 警衛面對時搖晃 -> 抓包強制買下
+        if (guardState === 'facing') {
+          forceBuyWhenCaught();
+          return;
+        }
+
         const intensity = Math.min(2.0, speed * 0.9);
         playModelUniqueSound(model, intensity);
         lastSoundTime = now;
@@ -934,7 +1125,7 @@
     const strip3d = document.getElementById('tearStrip3d');
 
     const beginTear = (e) => {
-      if (isTearing || waitingDecision || selectedIndex === null) return;
+      if (isTearing || waitingDecision || caughtTriggered || selectedIndex === null) return;
       if (money < BOX_COST && !hasPaidForCurrentBox) {
         showToast('資金不足 $300！請先到收藏庫賣出石頭。', true);
         return;
@@ -1183,6 +1374,7 @@
     isTearing = false;
     hasPaidForCurrentBox = false;
     waitingDecision = false;
+    caughtTriggered = false;
     isDraggingCube = false;
     isDraggingTear = false;
 
@@ -1283,6 +1475,7 @@
   updateMoneyUI();
   renderCase();
   renderCollection();
+  startGuardLoop();
 </script>
 </body>
 </html>
